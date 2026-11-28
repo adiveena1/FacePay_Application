@@ -16,16 +16,31 @@ import 'package:facepay/models/user_rewards.dart';
 void main() {
   group('Payment Validation & Threshold Rules (PBL-3 Requirement)', () {
     test('Amount <= ₹500 should NOT require face verification', () {
-      expect(PaymentValidationService.requiresFaceVerification(100.00), isFalse);
-      expect(PaymentValidationService.requiresFaceVerification(250.50), isFalse);
-      expect(PaymentValidationService.requiresFaceVerification(500.00), isFalse);
+      expect(
+        PaymentValidationService.requiresFaceVerification(100.00),
+        isFalse,
+      );
+      expect(
+        PaymentValidationService.requiresFaceVerification(250.50),
+        isFalse,
+      );
+      expect(
+        PaymentValidationService.requiresFaceVerification(500.00),
+        isFalse,
+      );
     });
 
     test('Amount > ₹500 MUST require face verification', () {
       expect(PaymentValidationService.requiresFaceVerification(500.01), isTrue);
       expect(PaymentValidationService.requiresFaceVerification(501.00), isTrue);
-      expect(PaymentValidationService.requiresFaceVerification(1000.00), isTrue);
-      expect(PaymentValidationService.requiresFaceVerification(5000.00), isTrue);
+      expect(
+        PaymentValidationService.requiresFaceVerification(1000.00),
+        isTrue,
+      );
+      expect(
+        PaymentValidationService.requiresFaceVerification(5000.00),
+        isTrue,
+      );
     });
 
     test('Amount parsing and input validation sanitization', () {
@@ -50,7 +65,8 @@ void main() {
 
   group('QR Code Scanner Parsing', () {
     test('Parses UPI URI format with merchant and amount', () {
-      const upiUri = 'upi://pay?pa=store@icici&pn=Campus%20Store&am=650.00&cu=INR&tn=Stationery';
+      const upiUri =
+          'upi://pay?pa=store@icici&pn=Campus%20Store&am=650.00&cu=INR&tn=Stationery';
       final parsed = QRScannerService.parseQRCode(upiUri);
 
       expect(parsed, isNotNull);
@@ -73,7 +89,9 @@ void main() {
       final samples = QRScannerService.getSampleTestQRCodes();
       expect(samples.length, greaterThanOrEqualTo(3));
 
-      final belowThreshold = samples.where((s) => (s.amount ?? 0) <= 500 && s.amount != null);
+      final belowThreshold = samples.where(
+        (s) => (s.amount ?? 0) <= 500 && s.amount != null,
+      );
       final aboveThreshold = samples.where((s) => (s.amount ?? 0) > 500);
 
       expect(belowThreshold.isNotEmpty, isTrue);
@@ -95,66 +113,75 @@ void main() {
       await TransactionStorageService.updateBalance(5000.00);
     });
 
-    test('Transaction <= ₹500 processes directly without face verification', () async {
-      final result = await PaymentService.processPayment(
-        merchant: demoMerchant,
-        amount: 250.00,
-        verificationResult: null,
-      );
+    test(
+      'Transaction <= ₹500 processes directly without face verification',
+      () async {
+        final result = await PaymentService.processPayment(
+          merchant: demoMerchant,
+          amount: 250.00,
+          verificationResult: null,
+        );
 
-      expect(result.isSuccess, isTrue);
-      expect(result.transaction.status, PaymentStatus.success);
-      expect(result.transaction.amount, 250.00);
+        expect(result.isSuccess, isTrue);
+        expect(result.transaction.status, PaymentStatus.success);
+        expect(result.transaction.amount, 250.00);
 
-      // Verify wallet balance deducted
-      final newBalance = await TransactionStorageService.getBalance();
-      expect(newBalance, 4750.00);
-    });
+        // Verify wallet balance deducted
+        final newBalance = await TransactionStorageService.getBalance();
+        expect(newBalance, 4750.00);
+      },
+    );
 
-    test('Transaction > ₹500 BLOCKED if face verification is missing', () async {
-      final result = await PaymentService.processPayment(
-        merchant: demoMerchant,
-        amount: 1500.00,
-        verificationResult: null,
-      );
+    test(
+      'Transaction > ₹500 BLOCKED if face verification is missing',
+      () async {
+        final result = await PaymentService.processPayment(
+          merchant: demoMerchant,
+          amount: 1500.00,
+          verificationResult: null,
+        );
 
-      expect(result.isSuccess, isFalse);
-      expect(result.transaction.status, PaymentStatus.verificationFailed);
-      expect(result.message, contains('Security Verification Failed'));
+        expect(result.isSuccess, isFalse);
+        expect(result.transaction.status, PaymentStatus.verificationFailed);
+        expect(result.message, contains('Security Verification Failed'));
 
-      // Verify wallet balance NOT deducted
-      final balance = await TransactionStorageService.getBalance();
-      expect(balance, 5000.00);
-    });
+        // Verify wallet balance NOT deducted
+        final balance = await TransactionStorageService.getBalance();
+        expect(balance, 5000.00);
+      },
+    );
 
-    test('Transaction > ₹500 SUCCEEDS when face verification is passed', () async {
-      final passedVerification = VerificationResult(
-        status: VerificationStatus.passed,
-        message: 'Liveness challenge completed successfully',
-        attemptsUsed: 1,
-        blinkPassed: true,
-        headTurnPassed: true,
-        timestamp: DateTime.now(),
-      );
+    test(
+      'Transaction > ₹500 SUCCEEDS when face verification is passed',
+      () async {
+        final passedVerification = VerificationResult(
+          status: VerificationStatus.passed,
+          message: 'Liveness challenge completed successfully',
+          attemptsUsed: 1,
+          blinkPassed: true,
+          headTurnPassed: true,
+          timestamp: DateTime.now(),
+        );
 
-      final result = await PaymentService.processPayment(
-        merchant: demoMerchant,
-        amount: 1500.00,
-        verificationResult: passedVerification,
-      );
+        final result = await PaymentService.processPayment(
+          merchant: demoMerchant,
+          amount: 1500.00,
+          verificationResult: passedVerification,
+        );
 
-      expect(result.isSuccess, isTrue);
-      expect(result.transaction.status, PaymentStatus.success);
-      expect(result.transaction.verificationRequired, isTrue);
+        expect(result.isSuccess, isTrue);
+        expect(result.transaction.status, PaymentStatus.success);
+        expect(result.transaction.verificationRequired, isTrue);
 
-      // Verify wallet balance deducted
-      final newBalance = await TransactionStorageService.getBalance();
-      expect(newBalance, 3500.00);
+        // Verify wallet balance deducted
+        final newBalance = await TransactionStorageService.getBalance();
+        expect(newBalance, 3500.00);
 
-      // Verify rewards streak updated
-      final rewards = await RewardsService.getRewards();
-      expect(rewards.totalHighValueVerifiedPayments, greaterThanOrEqualTo(1));
-    });
+        // Verify rewards streak updated
+        final rewards = await RewardsService.getRewards();
+        expect(rewards.totalHighValueVerifiedPayments, greaterThanOrEqualTo(1));
+      },
+    );
 
     test('Rejects payment when wallet balance is insufficient', () async {
       final result = await PaymentService.processPayment(
@@ -174,34 +201,67 @@ void main() {
   });
 
   group('Monetary Precision & Minor Units (Paise Conversion)', () {
-    test('Integer minor unit conversion prevents IEEE-754 precision errors', () {
-      expect(CurrencyFormatter.toMinorUnits(500.00), equals(50000));
-      expect(CurrencyFormatter.toMinorUnits(500.01), equals(50001));
-      expect(CurrencyFormatter.toMinorUnits(0.99), equals(99));
-      expect(CurrencyFormatter.fromMinorUnits(50000), equals(500.00));
-      expect(CurrencyFormatter.fromMinorUnits(50001), equals(500.01));
-    });
+    test(
+      'Integer minor unit conversion prevents IEEE-754 precision errors',
+      () {
+        expect(CurrencyFormatter.toMinorUnits(500.00), equals(50000));
+        expect(CurrencyFormatter.toMinorUnits(500.01), equals(50001));
+        expect(CurrencyFormatter.toMinorUnits(0.99), equals(99));
+        expect(CurrencyFormatter.fromMinorUnits(50000), equals(500.00));
+        expect(CurrencyFormatter.fromMinorUnits(50001), equals(500.01));
+      },
+    );
 
     test('Threshold boundary evaluation using minor units', () {
-      expect(PaymentValidationService.requiresFaceVerification(500.00), isFalse);
+      expect(
+        PaymentValidationService.requiresFaceVerification(500.00),
+        isFalse,
+      );
       expect(PaymentValidationService.requiresFaceVerification(500.01), isTrue);
       expect(PaymentValidationService.requiresFaceVerification(999.00), isTrue);
     });
 
-    test('Indian currency formatting handles minor units and standard currency symbols', () {
-      final formatted = CurrencyFormatter.format(1250.50);
-      expect(formatted, contains('1,250.50'));
-    });
+    test(
+      'Indian currency formatting handles minor units and standard currency symbols',
+      () {
+        final formatted = CurrencyFormatter.format(1250.50);
+        expect(formatted, contains('1,250.50'));
+      },
+    );
   });
 
   group('Fintech Recipient & Currency Security Integrity', () {
     test('Validates recipient Virtual Payment Address (VPA) correctly', () {
-      expect(PaymentValidationService.validateRecipientVpa('merchant@icici').isValid, isTrue);
-      expect(PaymentValidationService.validateRecipientVpa('student.council@oksbi').isValid, isTrue);
-      expect(PaymentValidationService.validateRecipientVpa('facepay_store@upi').isValid, isTrue);
-      expect(PaymentValidationService.validateRecipientVpa('invalid-vpa-without-at').isValid, isFalse);
-      expect(PaymentValidationService.validateRecipientVpa('').isValid, isFalse);
-      expect(PaymentValidationService.validateRecipientVpa('user@').isValid, isFalse);
+      expect(
+        PaymentValidationService.validateRecipientVpa('merchant@icici').isValid,
+        isTrue,
+      );
+      expect(
+        PaymentValidationService.validateRecipientVpa(
+          'student.council@oksbi',
+        ).isValid,
+        isTrue,
+      );
+      expect(
+        PaymentValidationService.validateRecipientVpa(
+          'facepay_store@upi',
+        ).isValid,
+        isTrue,
+      );
+      expect(
+        PaymentValidationService.validateRecipientVpa(
+          'invalid-vpa-without-at',
+        ).isValid,
+        isFalse,
+      );
+      expect(
+        PaymentValidationService.validateRecipientVpa('').isValid,
+        isFalse,
+      );
+      expect(
+        PaymentValidationService.validateRecipientVpa('user@').isValid,
+        isFalse,
+      );
     });
 
     test('Validates currency conformity to INR', () {
@@ -245,7 +305,11 @@ void main() {
       );
 
       final result = await PaymentService.processPayment(
-        merchant: const Merchant(id: 'M-1', name: 'Timeout Test', upiId: 'timeout@upi'),
+        merchant: const Merchant(
+          id: 'M-1',
+          name: 'Timeout Test',
+          upiId: 'timeout@upi',
+        ),
         amount: 800.00,
         verificationResult: timeoutResult,
       );
@@ -253,6 +317,29 @@ void main() {
       expect(result.isSuccess, isFalse);
       expect(result.transaction.status, PaymentStatus.verificationFailed);
       expect(result.message, contains('Security Verification Failed'));
+    });
+
+    test(
+      'Account Deletion wipes all local user data and cached balances',
+      () async {
+        SharedPreferences.setMockInitialValues({
+          AppConstants.prefKeyBalance: 5000.00,
+          AppConstants.prefKeyTransactions: '[]',
+        });
+        await TransactionStorageService.deleteAccountData();
+        final prefs = await SharedPreferences.getInstance();
+        expect(prefs.getKeys(), isEmpty);
+      },
+    );
+
+    test('Account Deletion wipes all local user data and cached balances', () async {
+      SharedPreferences.setMockInitialValues({
+        AppConstants.prefKeyBalance: 5000.00,
+        AppConstants.prefKeyTransactions: '[]',
+      });
+      await TransactionStorageService.deleteAccountData();
+      final prefs = await SharedPreferences.getInstance();
+      expect(prefs.getKeys(), isEmpty);
     });
   });
 
@@ -265,7 +352,9 @@ void main() {
     });
   });
 
-  testWidgets('App renders Home Dashboard without throwing exceptions', (WidgetTester tester) async {
+  testWidgets('App renders Home Dashboard without throwing exceptions', (
+    WidgetTester tester,
+  ) async {
     SharedPreferences.setMockInitialValues({});
     await tester.pumpWidget(const FacePayApp());
     await tester.pump();

@@ -7,10 +7,7 @@ import '../core/theme/app_theme.dart';
 class TransactionDetailsScreen extends StatelessWidget {
   final PaymentTransaction transaction;
 
-  const TransactionDetailsScreen({
-    super.key,
-    required this.transaction,
-  });
+  const TransactionDetailsScreen({super.key, required this.transaction});
 
   @override
   Widget build(BuildContext context) {
@@ -19,9 +16,7 @@ class TransactionDetailsScreen extends StatelessWidget {
     final isSuccess = transaction.status == PaymentStatus.success;
 
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('Transaction Details'),
-      ),
+      appBar: AppBar(title: const Text('Transaction Details')),
       body: SafeArea(
         child: SingleChildScrollView(
           padding: const EdgeInsets.all(20.0),
@@ -31,7 +26,10 @@ class TransactionDetailsScreen extends StatelessWidget {
               // Header Summary Card
               Card(
                 child: Padding(
-                  padding: const EdgeInsets.symmetric(vertical: 24.0, horizontal: 16.0),
+                  padding: const EdgeInsets.symmetric(
+                    vertical: 24.0,
+                    horizontal: 16.0,
+                  ),
                   child: Column(
                     children: [
                       CircleAvatar(
@@ -40,7 +38,9 @@ class TransactionDetailsScreen extends StatelessWidget {
                             ? AppTheme.accent.withAlpha(25)
                             : AppTheme.danger.withAlpha(25),
                         child: Icon(
-                          isSuccess ? Icons.check_circle_rounded : Icons.cancel_rounded,
+                          isSuccess
+                              ? Icons.check_circle_rounded
+                              : Icons.cancel_rounded,
                           color: isSuccess ? AppTheme.accent : AppTheme.danger,
                           size: 42,
                         ),
@@ -66,7 +66,10 @@ class TransactionDetailsScreen extends StatelessWidget {
                       const SizedBox(height: 4),
                       Text(
                         transaction.merchant.upiId,
-                        style: const TextStyle(fontSize: 13, color: AppTheme.textMuted),
+                        style: const TextStyle(
+                          fontSize: 13,
+                          color: AppTheme.textMuted,
+                        ),
                       ),
                     ],
                   ),
@@ -83,15 +86,26 @@ class TransactionDetailsScreen extends StatelessWidget {
                     children: [
                       const Text(
                         'Payment Information',
-                        style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold, color: AppTheme.textPrimary),
+                        style: TextStyle(
+                          fontSize: 16,
+                          fontWeight: FontWeight.bold,
+                          color: AppTheme.textPrimary,
+                        ),
                       ),
                       const Divider(height: 24),
                       _buildRow('Transaction ID', transaction.id),
                       _buildRow('Timestamp', formattedDate),
-                      _buildRow('Payment Status', transaction.status.name.toUpperCase()),
+                      _buildRow(
+                        'Payment Status',
+                        transaction.status.name.toUpperCase(),
+                      ),
                       _buildRow('Gateway Mode', transaction.paymentMethod),
                       if (transaction.failureReason != null)
-                        _buildRow('Failure Reason', transaction.failureReason!, isError: true),
+                        _buildRow(
+                          'Failure Reason',
+                          transaction.failureReason!,
+                          isError: true,
+                        ),
                     ],
                   ),
                 ),
@@ -107,25 +121,55 @@ class TransactionDetailsScreen extends StatelessWidget {
                     children: [
                       const Row(
                         children: [
-                          Icon(Icons.security, color: AppTheme.primary, size: 20),
+                          Icon(
+                            Icons.security,
+                            color: AppTheme.primary,
+                            size: 20,
+                          ),
                           SizedBox(width: 8),
                           Text(
                             'Face Security Audit Log',
-                            style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold, color: AppTheme.textPrimary),
+                            style: TextStyle(
+                              fontSize: 16,
+                              fontWeight: FontWeight.bold,
+                              color: AppTheme.textPrimary,
+                            ),
                           ),
                         ],
                       ),
                       const Divider(height: 24),
                       _buildRow(
                         'Verification Required',
-                        transaction.verificationRequired ? 'YES (Amount > ₹500)' : 'NO (Amount <= ₹500)',
+                        transaction.verificationRequired
+                            ? 'YES (Amount > ₹500)'
+                            : 'NO (Amount <= ₹500)',
                       ),
-                      if (transaction.verificationRequired && transaction.verificationResult != null) ...[
-                        _buildRow('Challenge Status', transaction.verificationResult!.status.name),
-                        _buildRow('Blink Challenge', transaction.verificationResult!.blinkPassed ? 'PASSED' : 'NOT RECORDED'),
-                        _buildRow('Head Pose Challenge', transaction.verificationResult!.headTurnPassed ? 'PASSED' : 'NOT RECORDED'),
-                        _buildRow('Attempts Used', '${transaction.verificationResult!.attemptsUsed} / ${AppConstants.maxVerificationAttempts}'),
-                        _buildRow('Audit Message', transaction.verificationResult!.message),
+                      if (transaction.verificationRequired &&
+                          transaction.verificationResult != null) ...[
+                        _buildRow(
+                          'Challenge Status',
+                          transaction.verificationResult!.status.name,
+                        ),
+                        _buildRow(
+                          'Blink Challenge',
+                          transaction.verificationResult!.blinkPassed
+                              ? 'PASSED'
+                              : 'NOT RECORDED',
+                        ),
+                        _buildRow(
+                          'Head Pose Challenge',
+                          transaction.verificationResult!.headTurnPassed
+                              ? 'PASSED'
+                              : 'NOT RECORDED',
+                        ),
+                        _buildRow(
+                          'Attempts Used',
+                          '${transaction.verificationResult!.attemptsUsed} / ${AppConstants.maxVerificationAttempts}',
+                        ),
+                        _buildRow(
+                          'Audit Message',
+                          transaction.verificationResult!.message,
+                        ),
                       ],
                       const SizedBox(height: 8),
                       Container(
@@ -136,12 +180,19 @@ class TransactionDetailsScreen extends StatelessWidget {
                         ),
                         child: const Row(
                           children: [
-                            Icon(Icons.privacy_tip_outlined, color: AppTheme.primary, size: 20),
+                            Icon(
+                              Icons.privacy_tip_outlined,
+                              color: AppTheme.primary,
+                              size: 20,
+                            ),
                             SizedBox(width: 10),
                             Expanded(
                               child: Text(
                                 'Privacy guarantee: On-device frame evaluation. No face embeddings or photos are stored in transaction logs.',
-                                style: TextStyle(fontSize: 11, color: AppTheme.primaryDark),
+                                style: TextStyle(
+                                  fontSize: 11,
+                                  color: AppTheme.primaryDark,
+                                ),
                               ),
                             ),
                           ],
@@ -169,7 +220,10 @@ class TransactionDetailsScreen extends StatelessWidget {
             flex: 4,
             child: Text(
               label,
-              style: const TextStyle(fontSize: 13, color: AppTheme.textSecondary),
+              style: const TextStyle(
+                fontSize: 13,
+                color: AppTheme.textSecondary,
+              ),
             ),
           ),
           Expanded(

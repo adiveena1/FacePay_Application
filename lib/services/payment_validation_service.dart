@@ -34,7 +34,9 @@ class PaymentValidationService {
   static bool requiresFaceVerification(double amount) {
     // Exact minor currency unit comparison to prevent floating-point rounding errors
     final amountPaise = CurrencyFormatter.toMinorUnits(amount);
-    final thresholdPaise = CurrencyFormatter.toMinorUnits(AppConstants.faceVerificationThreshold);
+    final thresholdPaise = CurrencyFormatter.toMinorUnits(
+      AppConstants.faceVerificationThreshold,
+    );
     return amountPaise > thresholdPaise;
   }
 
@@ -87,7 +89,9 @@ class PaymentValidationService {
 
   /// Validate supported currency (Indian Rupee - INR)
   static bool validateCurrency(String? currency) {
-    if (currency == null || currency.trim().isEmpty) return true; // defaults to INR
+    if (currency == null || currency.trim().isEmpty) {
+      return true; // defaults to INR
+    }
     final c = currency.trim().toUpperCase();
     return c == 'INR' || c == '₹';
   }
@@ -108,7 +112,8 @@ class PaymentValidationService {
     if (!upiRegex.hasMatch(trimmed)) {
       return const RecipientValidationResult(
         isValid: false,
-        errorMessage: 'Invalid UPI ID format. Expected format: username@bank (e.g., store@upi).',
+        errorMessage:
+            'Invalid UPI ID format. Expected format: username@bank (e.g., store@upi).',
       );
     }
 

@@ -1,0 +1,37 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Helper functions
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+    
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+
+    // User Profile Documents: Users can only read and update their own document
+    match /users/{userId} {
+      allow read, write: if isOwner(userId);
+    }
+
+    // Payment Transactions: 
+    // - Authenticated users can read only their own transactions or demo transactions
+    // - Write permitted only upon creation with valid schema
+    // - Deletion and modification of confirmed payment history is strictly disallowed (Audit Integrity)
+    match /transactions/{transactionId} {
+      allow read: if isAuthenticated() && (resource == null || resource.data.userId == request.auth.uid || resource.data.isDemo == true);
+      allow create: if isAuthenticated() 
+                    && request.resource.data.amount is number 
+                    && request.resource.data.amount > 0
+                    && request.resource.data.status is string;
+      allow update, delete: if false; // Immutable financial transaction ledger
+    }
+
+    // Default deny all other paths
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

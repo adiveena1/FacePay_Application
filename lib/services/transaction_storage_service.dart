@@ -17,7 +17,8 @@ class TransactionStorageService {
   /// Load current wallet balance
   static Future<double> getBalance() async {
     final prefs = await _getPrefs();
-    return prefs.getDouble(AppConstants.prefKeyBalance) ?? AppConstants.defaultInitialBalance;
+    return prefs.getDouble(AppConstants.prefKeyBalance) ??
+        AppConstants.defaultInitialBalance;
   }
 
   /// Update wallet balance
@@ -48,7 +49,9 @@ class TransactionStorageService {
     }
     try {
       final List<dynamic> list = jsonDecode(rawJson);
-      final transactions = list.map((e) => PaymentTransaction.fromJson(e as Map<String, dynamic>)).toList();
+      final transactions = list
+          .map((e) => PaymentTransaction.fromJson(e as Map<String, dynamic>))
+          .toList();
       // Ensure sorted newest first
       transactions.sort((a, b) => b.timestamp.compareTo(a.timestamp));
       return transactions;
@@ -82,6 +85,12 @@ class TransactionStorageService {
     await prefs.remove(AppConstants.prefKeyTransactions);
     await prefs.remove(AppConstants.prefKeyBalance);
     await prefs.remove(AppConstants.prefKeyRewards);
+  }
+
+  /// Completely delete all local user account data (Google Play Account Deletion Policy compliant)
+  static Future<void> deleteAccountData() async {
+    final prefs = await _getPrefs();
+    await prefs.clear();
   }
 
   static List<PaymentTransaction> _getSeedTransactions() {

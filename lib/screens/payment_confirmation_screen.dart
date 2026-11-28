@@ -26,7 +26,8 @@ class PaymentConfirmationScreen extends StatefulWidget {
   }) : assert(qrPaymentData != null || merchant != null);
 
   @override
-  State<PaymentConfirmationScreen> createState() => _PaymentConfirmationScreenState();
+  State<PaymentConfirmationScreen> createState() =>
+      _PaymentConfirmationScreenState();
 }
 
 class _PaymentConfirmationScreenState extends State<PaymentConfirmationScreen> {
@@ -37,8 +38,7 @@ class _PaymentConfirmationScreenState extends State<PaymentConfirmationScreen> {
   Merchant get _activeMerchant =>
       widget.merchant ?? widget.qrPaymentData!.merchant;
 
-  String? get _activeNote =>
-      widget.note ?? widget.qrPaymentData?.note;
+  String? get _activeNote => widget.note ?? widget.qrPaymentData?.note;
 
   @override
   void initState() {
@@ -79,7 +79,8 @@ class _PaymentConfirmationScreenState extends State<PaymentConfirmationScreen> {
     });
 
     final amount = validation.parsedAmount!;
-    final requiresVerification = PaymentValidationService.requiresFaceVerification(amount);
+    final requiresVerification =
+        PaymentValidationService.requiresFaceVerification(amount);
 
     VerificationResult? verificationResult;
 
@@ -120,7 +121,9 @@ class _PaymentConfirmationScreenState extends State<PaymentConfirmationScreen> {
                 status: PaymentStatus.verificationFailed,
                 verificationRequired: true,
                 verificationResult: verificationResult,
-                failureReason: verificationResult?.message ?? 'Facial liveness verification was not completed.',
+                failureReason:
+                    verificationResult?.message ??
+                    'Facial liveness verification was not completed.',
                 isDemo: true,
                 transactionNote: _activeNote,
               ),
@@ -144,30 +147,28 @@ class _PaymentConfirmationScreenState extends State<PaymentConfirmationScreen> {
 
       Navigator.of(context).pushReplacement(
         MaterialPageRoute(
-          builder: (context) => PaymentResultScreen(
-            transaction: payResult.transaction,
-          ),
+          builder: (context) =>
+              PaymentResultScreen(transaction: payResult.transaction),
         ),
       );
     } catch (e) {
       if (!mounted) return;
       setState(() => _isProcessing = false);
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('Payment error: $e')),
-      );
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text('Payment error: $e')));
     }
   }
 
   @override
   Widget build(BuildContext context) {
     final currentAmount = _getCurrentAmount();
-    final requiresFaceCheck = currentAmount != null &&
+    final requiresFaceCheck =
+        currentAmount != null &&
         PaymentValidationService.requiresFaceVerification(currentAmount);
 
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('Confirm Payment'),
-      ),
+      appBar: AppBar(title: const Text('Confirm Payment')),
       body: SafeArea(
         child: SingleChildScrollView(
           padding: const EdgeInsets.all(20.0),
@@ -182,8 +183,14 @@ class _PaymentConfirmationScreenState extends State<PaymentConfirmationScreen> {
                     children: [
                       CircleAvatar(
                         radius: 30,
-                        backgroundColor: AppTheme.primary.withValues(alpha: 0.12),
-                        child: const Icon(Icons.storefront_rounded, color: AppTheme.primary, size: 32),
+                        backgroundColor: AppTheme.primary.withValues(
+                          alpha: 0.12,
+                        ),
+                        child: const Icon(
+                          Icons.storefront_rounded,
+                          color: AppTheme.primary,
+                          size: 32,
+                        ),
                       ),
                       const SizedBox(height: 12),
                       Text(
@@ -206,14 +213,20 @@ class _PaymentConfirmationScreenState extends State<PaymentConfirmationScreen> {
                       if (_activeNote != null) ...[
                         const SizedBox(height: 8),
                         Container(
-                          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 10,
+                            vertical: 4,
+                          ),
                           decoration: BoxDecoration(
                             color: Colors.grey.shade100,
                             borderRadius: BorderRadius.circular(8),
                           ),
                           child: Text(
                             _activeNote!,
-                            style: const TextStyle(fontSize: 12, color: AppTheme.textSecondary),
+                            style: const TextStyle(
+                              fontSize: 12,
+                              color: AppTheme.textSecondary,
+                            ),
                           ),
                         ),
                       ],
@@ -241,7 +254,9 @@ class _PaymentConfirmationScreenState extends State<PaymentConfirmationScreen> {
                       const SizedBox(height: 12),
                       TextField(
                         controller: _amountController,
-                        keyboardType: const TextInputType.numberWithOptions(decimal: true),
+                        keyboardType: const TextInputType.numberWithOptions(
+                          decimal: true,
+                        ),
                         style: const TextStyle(
                           fontSize: 28,
                           fontWeight: FontWeight.bold,
@@ -249,13 +264,23 @@ class _PaymentConfirmationScreenState extends State<PaymentConfirmationScreen> {
                         ),
                         decoration: InputDecoration(
                           prefixIcon: const Padding(
-                            padding: EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                            padding: EdgeInsets.symmetric(
+                              horizontal: 12,
+                              vertical: 8,
+                            ),
                             child: Text(
                               AppConstants.currencySymbol,
-                              style: TextStyle(fontSize: 28, fontWeight: FontWeight.bold, color: AppTheme.primary),
+                              style: TextStyle(
+                                fontSize: 28,
+                                fontWeight: FontWeight.bold,
+                                color: AppTheme.primary,
+                              ),
                             ),
                           ),
-                          prefixIconConstraints: const BoxConstraints(minWidth: 0, minHeight: 0),
+                          prefixIconConstraints: const BoxConstraints(
+                            minWidth: 0,
+                            minHeight: 0,
+                          ),
                           hintText: '0.00',
                           errorText: _amountError,
                         ),
@@ -288,8 +313,12 @@ class _PaymentConfirmationScreenState extends State<PaymentConfirmationScreen> {
                 child: Row(
                   children: [
                     Icon(
-                      requiresFaceCheck ? Icons.face_retouching_natural : Icons.flash_on_rounded,
-                      color: requiresFaceCheck ? AppTheme.primary : AppTheme.accent,
+                      requiresFaceCheck
+                          ? Icons.face_retouching_natural
+                          : Icons.flash_on_rounded,
+                      color: requiresFaceCheck
+                          ? AppTheme.primary
+                          : AppTheme.accent,
                       size: 28,
                     ),
                     const SizedBox(width: 14),
@@ -304,7 +333,9 @@ class _PaymentConfirmationScreenState extends State<PaymentConfirmationScreen> {
                             style: TextStyle(
                               fontSize: 14,
                               fontWeight: FontWeight.bold,
-                              color: requiresFaceCheck ? AppTheme.primary : AppTheme.accent,
+                              color: requiresFaceCheck
+                                  ? AppTheme.primary
+                                  : AppTheme.accent,
                             ),
                           ),
                           const SizedBox(height: 4),
@@ -312,7 +343,10 @@ class _PaymentConfirmationScreenState extends State<PaymentConfirmationScreen> {
                             requiresFaceCheck
                                 ? 'Amount exceeds ₹500.00. High-value payment requires on-device eye-blink & head-turn verification.'
                                 : 'Amount is ₹500.00 or less. Payment will be authorized immediately without camera prompt.',
-                            style: const TextStyle(fontSize: 12, color: AppTheme.textSecondary),
+                            style: const TextStyle(
+                              fontSize: 12,
+                              color: AppTheme.textSecondary,
+                            ),
                           ),
                         ],
                       ),
@@ -339,9 +373,13 @@ class _PaymentConfirmationScreenState extends State<PaymentConfirmationScreen> {
               OutlinedButton(
                 style: OutlinedButton.styleFrom(
                   padding: const EdgeInsets.symmetric(vertical: 14),
-                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(12),
+                  ),
                 ),
-                onPressed: _isProcessing ? null : () => Navigator.of(context).pop(),
+                onPressed: _isProcessing
+                    ? null
+                    : () => Navigator.of(context).pop(),
                 child: const Text('Cancel Transaction'),
               ),
             ],

@@ -7,10 +7,7 @@ typedef RewardBadgeCard = RewardBadgeWidget;
 class RewardBadgeWidget extends StatelessWidget {
   final BadgeItem badge;
 
-  const RewardBadgeWidget({
-    super.key,
-    required this.badge,
-  });
+  const RewardBadgeWidget({super.key, required this.badge});
 
   IconData _resolveIcon(String iconName) {
     switch (iconName) {
@@ -41,7 +38,9 @@ class RewardBadgeWidget extends StatelessWidget {
         color: isUnlocked ? Colors.white : Colors.grey.shade100,
         borderRadius: BorderRadius.circular(16),
         border: Border.all(
-          color: isUnlocked ? AppTheme.accent.withAlpha(120) : Colors.grey.shade300,
+          color: isUnlocked
+              ? AppTheme.accent.withAlpha(120)
+              : Colors.grey.shade300,
           width: 1.5,
         ),
         boxShadow: isUnlocked

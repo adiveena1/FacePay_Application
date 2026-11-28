@@ -20,7 +20,7 @@ class FaceDetectionService {
   void initializeDetector() {
     final options = FaceDetectorOptions(
       enableClassification: true, // Needed for eye open probabilities (blink)
-      enableLandmarks: true,      // Landmark verification
+      enableLandmarks: true, // Landmark verification
       enableContours: false,
       enableTracking: true,
       minFaceSize: 0.15,
@@ -42,7 +42,8 @@ class FaceDetectionService {
           faceCount: 0,
           hasSingleFace: false,
           primaryFace: null,
-          message: 'No face detected. Please position your face inside the frame.',
+          message:
+              'No face detected. Please position your face inside the frame.',
         );
       }
 
@@ -51,7 +52,8 @@ class FaceDetectionService {
           faceCount: faces.length,
           hasSingleFace: false,
           primaryFace: null,
-          message: 'Multiple faces detected (${faces.length}). Only one user allowed for verification.',
+          message:
+              'Multiple faces detected (${faces.length}). Only one user allowed for verification.',
         );
       }
 

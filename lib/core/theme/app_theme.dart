@@ -2,20 +2,20 @@ import 'package:flutter/material.dart';
 
 class AppTheme {
   // Brand Colors
-  static const Color primary = Color(0xFF0D47A1);      // Deep Royal Blue
+  static const Color primary = Color(0xFF0D47A1); // Deep Royal Blue
   static const Color primaryDark = Color(0xFF002171);
   static const Color primaryLight = Color(0xFF5472D3);
-  static const Color accent = Color(0xFF00C853);       // Emerald Security Green
-  static const Color accentAmber = Color(0xFFFFAB00);  // Amber Alert
-  static const Color danger = Color(0xFFD50000);       // Security Red
+  static const Color accent = Color(0xFF00C853); // Emerald Security Green
+  static const Color accentAmber = Color(0xFFFFAB00); // Amber Alert
+  static const Color danger = Color(0xFFD50000); // Security Red
   static const Color error = danger;
   static const Color darkHeader = Color(0xFF0F172A);
-  
+
   // Surface and Backgrounds
   static const Color background = Color(0xFFF7F9FC);
   static const Color surface = Color(0xFFFFFFFF);
   static const Color cardColor = Color(0xFFFFFFFF);
-  
+
   // Text Colors
   static const Color textPrimary = Color(0xFF1A1F36);
   static const Color textSecondary = Color(0xFF6B7280);
@@ -49,9 +49,7 @@ class AppTheme {
         color: surface,
         elevation: 2,
         shadowColor: Colors.black.withAlpha(20),
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(16),
-        ),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
       ),
       elevatedButtonTheme: ElevatedButtonThemeData(
         style: ElevatedButton.styleFrom(
@@ -62,10 +60,7 @@ class AppTheme {
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(12),
           ),
-          textStyle: const TextStyle(
-            fontSize: 16,
-            fontWeight: FontWeight.w600,
-          ),
+          textStyle: const TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
         ),
       ),
       outlinedButtonTheme: OutlinedButtonThemeData(
@@ -76,10 +71,7 @@ class AppTheme {
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(12),
           ),
-          textStyle: const TextStyle(
-            fontSize: 15,
-            fontWeight: FontWeight.w600,
-          ),
+          textStyle: const TextStyle(fontSize: 15, fontWeight: FontWeight.w600),
         ),
       ),
       inputDecorationTheme: InputDecorationTheme(
@@ -101,7 +93,10 @@ class AppTheme {
           borderRadius: BorderRadius.circular(12),
           borderSide: const BorderSide(color: danger),
         ),
-        contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+        contentPadding: const EdgeInsets.symmetric(
+          horizontal: 16,
+          vertical: 14,
+        ),
       ),
     );
   }

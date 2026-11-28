@@ -17,9 +17,7 @@ class RewardsService {
     final prefs = await _getPrefs();
     final rawJson = prefs.getString(AppConstants.prefKeyRewards);
     if (rawJson == null || rawJson.isEmpty) {
-      final initial = UserRewards(
-        badges: UserRewards.defaultBadges(),
-      );
+      final initial = UserRewards(badges: UserRewards.defaultBadges());
       await saveRewards(initial);
       return initial;
     }
@@ -33,7 +31,10 @@ class RewardsService {
   /// Save rewards
   static Future<void> saveRewards(UserRewards rewards) async {
     final prefs = await _getPrefs();
-    await prefs.setString(AppConstants.prefKeyRewards, jsonEncode(rewards.toJson()));
+    await prefs.setString(
+      AppConstants.prefKeyRewards,
+      jsonEncode(rewards.toJson()),
+    );
   }
 
   /// Update rewards after a transaction
@@ -41,15 +42,15 @@ class RewardsService {
   /// - Only successful transactions contribute to streaks and badges.
   /// - Failed or cancelled transactions reset the current streak.
   /// - Badges are unlocked once and timestamped.
-  static Future<UserRewards> recordTransaction(PaymentTransaction transaction) async {
+  static Future<UserRewards> recordTransaction(
+    PaymentTransaction transaction,
+  ) async {
     final current = await getRewards();
     final now = DateTime.now();
 
     if (transaction.status != PaymentStatus.success) {
       // Failed or cancelled breaks the consecutive streak
-      final updated = current.copyWith(
-        currentStreak: 0,
-      );
+      final updated = current.copyWith(currentStreak: 0);
       await saveRewards(updated);
       return updated;
     }
@@ -85,10 +86,7 @@ class RewardsService {
       }
 
       if (shouldUnlock) {
-        return badge.copyWith(
-          isUnlocked: true,
-          unlockedAt: now,
-        );
+        return badge.copyWith(isUnlocked: true, unlockedAt: now);
       }
       return badge;
     }).toList();

@@ -15,10 +15,7 @@ class BadgeItem {
     this.unlockedAt,
   });
 
-  BadgeItem copyWith({
-    bool? isUnlocked,
-    DateTime? unlockedAt,
-  }) {
+  BadgeItem copyWith({bool? isUnlocked, DateTime? unlockedAt}) {
     return BadgeItem(
       id: id,
       title: title,
@@ -44,7 +41,9 @@ class BadgeItem {
     description: json['description'] as String,
     iconName: json['iconName'] as String,
     isUnlocked: json['isUnlocked'] as bool? ?? false,
-    unlockedAt: json['unlockedAt'] != null ? DateTime.tryParse(json['unlockedAt']) : null,
+    unlockedAt: json['unlockedAt'] != null
+        ? DateTime.tryParse(json['unlockedAt'])
+        : null,
   );
 }
 
@@ -57,7 +56,8 @@ class UserRewards {
 
   int get totalFaceVerifiedTransactions => totalHighValueVerifiedPayments;
   int get totalTransactions => totalSuccessfulPayments;
-  List<BadgeItem> get unlockedBadges => badges.where((b) => b.isUnlocked).toList();
+  List<BadgeItem> get unlockedBadges =>
+      badges.where((b) => b.isUnlocked).toList();
 
   const UserRewards({
     this.currentStreak = 0,
@@ -77,7 +77,8 @@ class UserRewards {
     const BadgeItem(
       id: 'secure_shield',
       title: 'Secure Shield',
-      description: 'Successfully verified face liveness on a transaction > ₹500',
+      description:
+          'Successfully verified face liveness on a transaction > ₹500',
       iconName: 'security',
     ),
     const BadgeItem(
@@ -95,7 +96,8 @@ class UserRewards {
     const BadgeItem(
       id: 'security_streak',
       title: 'Security Streak',
-      description: 'Maintained a 3-consecutive transaction streak without failures',
+      description:
+          'Maintained a 3-consecutive transaction streak without failures',
       iconName: 'local_fire_department',
     ),
   ];
@@ -109,8 +111,10 @@ class UserRewards {
   }) {
     return UserRewards(
       currentStreak: currentStreak ?? this.currentStreak,
-      totalSuccessfulPayments: totalSuccessfulPayments ?? this.totalSuccessfulPayments,
-      totalHighValueVerifiedPayments: totalHighValueVerifiedPayments ?? this.totalHighValueVerifiedPayments,
+      totalSuccessfulPayments:
+          totalSuccessfulPayments ?? this.totalSuccessfulPayments,
+      totalHighValueVerifiedPayments:
+          totalHighValueVerifiedPayments ?? this.totalHighValueVerifiedPayments,
       badges: badges ?? this.badges,
       lastPaymentDate: lastPaymentDate ?? this.lastPaymentDate,
     );
@@ -127,11 +131,15 @@ class UserRewards {
   factory UserRewards.fromJson(Map<String, dynamic> json) => UserRewards(
     currentStreak: json['currentStreak'] as int? ?? 0,
     totalSuccessfulPayments: json['totalSuccessfulPayments'] as int? ?? 0,
-    totalHighValueVerifiedPayments: json['totalHighValueVerifiedPayments'] as int? ?? 0,
-    badges: (json['badges'] as List<dynamic>?)
+    totalHighValueVerifiedPayments:
+        json['totalHighValueVerifiedPayments'] as int? ?? 0,
+    badges:
+        (json['badges'] as List<dynamic>?)
             ?.map((e) => BadgeItem.fromJson(e as Map<String, dynamic>))
             .toList() ??
         defaultBadges(),
-    lastPaymentDate: json['lastPaymentDate'] != null ? DateTime.tryParse(json['lastPaymentDate']) : null,
+    lastPaymentDate: json['lastPaymentDate'] != null
+        ? DateTime.tryParse(json['lastPaymentDate'])
+        : null,
   );
 }

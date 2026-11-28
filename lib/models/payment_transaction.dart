@@ -94,9 +94,12 @@ class PaymentTransaction {
       ),
       verificationRequired: json['verificationRequired'] as bool? ?? false,
       verificationResult: json['verificationResult'] != null
-          ? VerificationResult.fromJson(json['verificationResult'] as Map<String, dynamic>)
+          ? VerificationResult.fromJson(
+              json['verificationResult'] as Map<String, dynamic>,
+            )
           : null,
-      paymentMethod: json['paymentMethod'] as String? ?? 'FacePay Simulator (Test)',
+      paymentMethod:
+          json['paymentMethod'] as String? ?? 'FacePay Simulator (Test)',
       failureReason: json['failureReason'] as String?,
       isDemo: json['isDemo'] as bool? ?? true,
       idempotencyKey: json['idempotencyKey'] as String?,

@@ -19,19 +19,22 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
     {
       'icon': Icons.qr_code_scanner,
       'title': 'Scan. Verify. Pay.',
-      'subtitle': 'The next generation of UPI payment security. Fast everyday payments combined with advanced biometric defense against unauthorized transfers.',
+      'subtitle':
+          'The next generation of UPI payment security. Fast everyday payments combined with advanced biometric defense against unauthorized transfers.',
       'color': AppTheme.primary,
     },
     {
       'icon': Icons.shield_outlined,
       'title': 'Smart ₹500 Threshold Rule',
-      'subtitle': 'Micro-payments of ₹500 or less process instantly without friction. Any transaction above ₹500 strictly enforces on-device facial liveness verification.',
+      'subtitle':
+          'Micro-payments of ₹500 or less process instantly without friction. Any transaction above ₹500 strictly enforces on-device facial liveness verification.',
       'color': AppTheme.accent,
     },
     {
       'icon': Icons.lock_outline,
       'title': 'Zero-Cloud Biometric Privacy',
-      'subtitle': 'All computer vision and facial liveness checks execute locally via Google ML Kit. No face photos, camera frames, or biometric vectors ever leave your device.',
+      'subtitle':
+          'All computer vision and facial liveness checks execute locally via Google ML Kit. No face photos, camera frames, or biometric vectors ever leave your device.',
       'color': const Color(0xFF6366F1),
     },
   ];
@@ -78,7 +81,11 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                           color: AppTheme.primary,
                           borderRadius: BorderRadius.circular(8),
                         ),
-                        child: const Icon(Icons.face_retouching_natural, color: Colors.white, size: 20),
+                        child: const Icon(
+                          Icons.face_retouching_natural,
+                          color: Colors.white,
+                          size: 20,
+                        ),
                       ),
                       const SizedBox(width: 8),
                       const Text(
@@ -93,7 +100,10 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                   ),
                   TextButton(
                     onPressed: _finishOnboarding,
-                    child: const Text('Skip', style: TextStyle(color: Colors.white70)),
+                    child: const Text(
+                      'Skip',
+                      style: TextStyle(color: Colors.white70),
+                    ),
                   ),
                 ],
               ),
@@ -118,9 +128,16 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                           width: 120,
                           height: 120,
                           decoration: BoxDecoration(
-                            color: (page['color'] as Color).withValues(alpha: 0.15),
+                            color: (page['color'] as Color).withValues(
+                              alpha: 0.15,
+                            ),
                             shape: BoxShape.circle,
-                            border: Border.all(color: (page['color'] as Color).withValues(alpha: 0.4), width: 2),
+                            border: Border.all(
+                              color: (page['color'] as Color).withValues(
+                                alpha: 0.4,
+                              ),
+                              width: 2,
+                            ),
                           ),
                           child: Icon(
                             page['icon'] as IconData,
@@ -170,7 +187,9 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                         width: _currentPage == index ? 24 : 8,
                         height: 8,
                         decoration: BoxDecoration(
-                          color: _currentPage == index ? AppTheme.primary : Colors.white24,
+                          color: _currentPage == index
+                              ? AppTheme.primary
+                              : Colors.white24,
                           borderRadius: BorderRadius.circular(4),
                         ),
                       ),
@@ -182,8 +201,12 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                   SizedBox(
                     width: double.infinity,
                     child: AppButton(
-                      label: _currentPage == _pages.length - 1 ? 'Get Started' : 'Next',
-                      icon: _currentPage == _pages.length - 1 ? Icons.check : Icons.arrow_forward,
+                      label: _currentPage == _pages.length - 1
+                          ? 'Get Started'
+                          : 'Next',
+                      icon: _currentPage == _pages.length - 1
+                          ? Icons.check
+                          : Icons.arrow_forward,
                       onPressed: _onNext,
                     ),
                   ),

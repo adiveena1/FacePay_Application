@@ -9,10 +9,7 @@ enum LivenessStep {
   failed,
 }
 
-enum HeadTurnDirection {
-  turnLeft,
-  turnRight,
-}
+enum HeadTurnDirection { turnLeft, turnRight }
 
 class LivenessState {
   final LivenessStep step;
@@ -87,8 +84,8 @@ class LivenessService {
     _headWasCentered = false;
     _headTurnPassed = false;
     // Alternate or randomize challenge direction
-    _chosenDirection = DateTime.now().millisecond % 2 == 0 
-        ? HeadTurnDirection.turnLeft 
+    _chosenDirection = DateTime.now().millisecond % 2 == 0
+        ? HeadTurnDirection.turnLeft
         : HeadTurnDirection.turnRight;
     _currentStep = LivenessStep.detectFace;
   }
@@ -122,10 +119,12 @@ class LivenessService {
 
     // Step 2: Blink Challenge (multi-frame state machine)
     if (_currentStep == LivenessStep.blinkChallenge) {
-      final bothEyesOpen = leftEyeOpen > AppConstants.eyeOpenThreshold && 
-                           rightEyeOpen > AppConstants.eyeOpenThreshold;
-      final bothEyesClosed = leftEyeOpen < AppConstants.eyeClosedThreshold && 
-                             rightEyeOpen < AppConstants.eyeClosedThreshold;
+      final bothEyesOpen =
+          leftEyeOpen > AppConstants.eyeOpenThreshold &&
+          rightEyeOpen > AppConstants.eyeOpenThreshold;
+      final bothEyesClosed =
+          leftEyeOpen < AppConstants.eyeClosedThreshold &&
+          rightEyeOpen < AppConstants.eyeClosedThreshold;
 
       if (bothEyesOpen && !_blinkEyesWereClosed) {
         _blinkEyesWereOpen = true;
@@ -139,7 +138,9 @@ class LivenessService {
       if (_blinkEyesWereOpen && _blinkEyesWereClosed && bothEyesOpen) {
         _blinkPassed = true;
         _currentStep = LivenessStep.headTurnChallenge;
-        final dirText = _chosenDirection == HeadTurnDirection.turnLeft ? 'LEFT' : 'RIGHT';
+        final dirText = _chosenDirection == HeadTurnDirection.turnLeft
+            ? 'LEFT'
+            : 'RIGHT';
         return LivenessState(
           step: _currentStep,
           targetDirection: _chosenDirection,
@@ -156,7 +157,9 @@ class LivenessService {
         instruction: 'Challenge 1: Please BLINK your eyes',
         progress: _blinkEyesWereClosed ? 0.45 : 0.30,
         blinkDetected: false,
-        feedback: _blinkEyesWereClosed ? 'Now open your eyes' : 'Blink when ready',
+        feedback: _blinkEyesWereClosed
+            ? 'Now open your eyes'
+            : 'Blink when ready',
       );
     }
 
@@ -175,12 +178,14 @@ class LivenessService {
       // We accept magnitude in the targeted direction:
       if (_chosenDirection == HeadTurnDirection.turnLeft) {
         // Left turn or significant lateral rotation
-        turnedSufficiently = turnAngle > AppConstants.headTurnAngleThreshold || 
-                             turnAngle < -AppConstants.headTurnAngleThreshold;
+        turnedSufficiently =
+            turnAngle > AppConstants.headTurnAngleThreshold ||
+            turnAngle < -AppConstants.headTurnAngleThreshold;
       } else {
         // Right turn
-        turnedSufficiently = turnAngle < -AppConstants.headTurnAngleThreshold || 
-                             turnAngle > AppConstants.headTurnAngleThreshold;
+        turnedSufficiently =
+            turnAngle < -AppConstants.headTurnAngleThreshold ||
+            turnAngle > AppConstants.headTurnAngleThreshold;
       }
 
       if (_headWasCentered && turnedSufficiently) {
@@ -199,7 +204,9 @@ class LivenessService {
         );
       }
 
-      final dirText = _chosenDirection == HeadTurnDirection.turnLeft ? 'LEFT' : 'RIGHT';
+      final dirText = _chosenDirection == HeadTurnDirection.turnLeft
+          ? 'LEFT'
+          : 'RIGHT';
       return LivenessState(
         step: _currentStep,
         targetDirection: _chosenDirection,

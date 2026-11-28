@@ -56,9 +56,9 @@ class _HomeScreenState extends State<HomeScreen> {
   }
 
   void _navigateToScanQR() async {
-    await Navigator.of(context).push(
-      MaterialPageRoute(builder: (context) => const QRScannerScreen()),
-    );
+    await Navigator.of(
+      context,
+    ).push(MaterialPageRoute(builder: (context) => const QRScannerScreen()));
     _loadDashboardData();
   }
 
@@ -115,19 +115,25 @@ class _HomeScreenState extends State<HomeScreen> {
                       hintText: 'e.g., student@upi or store@okhdfcbank',
                       prefixIcon: const Icon(Icons.alternate_email),
                       errorText: vpaError,
-                      border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
+                      border: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(12),
+                      ),
                     ),
                   ),
                   const SizedBox(height: 14),
                   TextField(
                     controller: amountController,
-                    keyboardType: const TextInputType.numberWithOptions(decimal: true),
+                    keyboardType: const TextInputType.numberWithOptions(
+                      decimal: true,
+                    ),
                     decoration: InputDecoration(
                       labelText: 'Amount (₹)',
                       hintText: 'Enter amount (e.g., 250 or 1200)',
                       prefixIcon: const Icon(Icons.currency_rupee),
                       errorText: amountError,
-                      border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
+                      border: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(12),
+                      ),
                     ),
                   ),
                   const SizedBox(height: 14),
@@ -137,7 +143,9 @@ class _HomeScreenState extends State<HomeScreen> {
                       labelText: 'Note (Optional)',
                       hintText: 'e.g., Project materials or dinner',
                       prefixIcon: const Icon(Icons.notes),
-                      border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
+                      border: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(12),
+                      ),
                     ),
                   ),
                   const SizedBox(height: 20),
@@ -146,11 +154,18 @@ class _HomeScreenState extends State<HomeScreen> {
                       backgroundColor: AppTheme.primary,
                       foregroundColor: Colors.white,
                       padding: const EdgeInsets.symmetric(vertical: 14),
-                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(12),
+                      ),
                     ),
                     onPressed: () {
-                      final vpaVal = PaymentValidationService.validateRecipientVpa(vpaController.text);
-                      final amtVal = PaymentValidationService.validateAmount(amountController.text);
+                      final vpaVal =
+                          PaymentValidationService.validateRecipientVpa(
+                            vpaController.text,
+                          );
+                      final amtVal = PaymentValidationService.validateAmount(
+                        amountController.text,
+                      );
 
                       if (!vpaVal.isValid || !amtVal.isValid) {
                         setModalState(() {
@@ -169,19 +184,27 @@ class _HomeScreenState extends State<HomeScreen> {
                         category: 'Direct Transfer',
                       );
 
-                      Navigator.of(context).push(
-                        MaterialPageRoute(
-                          builder: (context) => PaymentConfirmationScreen(
-                            merchant: recipientMerchant,
-                            initialAmount: amtVal.parsedAmount,
-                            note: noteController.text.trim().isNotEmpty
-                                ? noteController.text.trim()
-                                : null,
-                          ),
-                        ),
-                      ).then((_) => _loadDashboardData());
+                      Navigator.of(context)
+                          .push(
+                            MaterialPageRoute(
+                              builder: (context) => PaymentConfirmationScreen(
+                                merchant: recipientMerchant,
+                                initialAmount: amtVal.parsedAmount,
+                                note: noteController.text.trim().isNotEmpty
+                                    ? noteController.text.trim()
+                                    : null,
+                              ),
+                            ),
+                          )
+                          .then((_) => _loadDashboardData());
                     },
-                    child: const Text('Proceed to Confirm', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
+                    child: const Text(
+                      'Proceed to Confirm',
+                      style: TextStyle(
+                        fontWeight: FontWeight.bold,
+                        fontSize: 16,
+                      ),
+                    ),
                   ),
                 ],
               ),
@@ -205,7 +228,11 @@ class _HomeScreenState extends State<HomeScreen> {
                 color: AppTheme.primary,
                 borderRadius: BorderRadius.circular(8),
               ),
-              child: const Icon(Icons.face_retouching_natural, color: Colors.white, size: 20),
+              child: const Icon(
+                Icons.face_retouching_natural,
+                color: Colors.white,
+                size: 20,
+              ),
             ),
             const SizedBox(width: 8),
             const Text(
@@ -221,7 +248,8 @@ class _HomeScreenState extends State<HomeScreen> {
             onPressed: () {
               Navigator.of(context).push(
                 MaterialPageRoute(
-                  builder: (context) => const OnboardingScreen(isFromSettings: true),
+                  builder: (context) =>
+                      const OnboardingScreen(isFromSettings: true),
                 ),
               );
             },
@@ -231,9 +259,7 @@ class _HomeScreenState extends State<HomeScreen> {
             icon: const Icon(Icons.account_circle_outlined),
             onPressed: () {
               Navigator.of(context).push(
-                MaterialPageRoute(
-                  builder: (context) => const ProfileScreen(),
-                ),
+                MaterialPageRoute(builder: (context) => const ProfileScreen()),
               );
             },
           ),
@@ -243,7 +269,8 @@ class _HomeScreenState extends State<HomeScreen> {
             onPressed: () {
               Navigator.of(context).push(
                 MaterialPageRoute(
-                  builder: (context) => SettingsScreen(onDataReset: _loadDashboardData),
+                  builder: (context) =>
+                      SettingsScreen(onDataReset: _loadDashboardData),
                 ),
               );
             },
@@ -259,7 +286,10 @@ class _HomeScreenState extends State<HomeScreen> {
                 children: [
                   // Greeting & Header
                   Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 20,
+                      vertical: 12,
+                    ),
                     child: Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
@@ -268,7 +298,10 @@ class _HomeScreenState extends State<HomeScreen> {
                           children: [
                             const Text(
                               'Welcome back,',
-                              style: TextStyle(fontSize: 14, color: AppTheme.textSecondary),
+                              style: TextStyle(
+                                fontSize: 14,
+                                color: AppTheme.textSecondary,
+                              ),
                             ),
                             Text(
                               AppConstants.defaultUserName,
@@ -282,15 +315,24 @@ class _HomeScreenState extends State<HomeScreen> {
                         ),
                         // Security Badge Pill
                         Container(
-                          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 10,
+                            vertical: 6,
+                          ),
                           decoration: BoxDecoration(
                             color: AppTheme.accent.withValues(alpha: 0.12),
                             borderRadius: BorderRadius.circular(20),
-                            border: Border.all(color: AppTheme.accent.withValues(alpha: 0.4)),
+                            border: Border.all(
+                              color: AppTheme.accent.withValues(alpha: 0.4),
+                            ),
                           ),
                           child: const Row(
                             children: [
-                              Icon(Icons.verified_user_rounded, color: AppTheme.accent, size: 16),
+                              Icon(
+                                Icons.verified_user_rounded,
+                                color: AppTheme.accent,
+                                size: 16,
+                              ),
                               SizedBox(width: 4),
                               Text(
                                 'Face Shield Active',
@@ -309,7 +351,10 @@ class _HomeScreenState extends State<HomeScreen> {
 
                   // Wallet Balance Card
                   Container(
-                    margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+                    margin: const EdgeInsets.symmetric(
+                      horizontal: 16,
+                      vertical: 8,
+                    ),
                     padding: const EdgeInsets.all(22),
                     decoration: BoxDecoration(
                       gradient: const LinearGradient(
@@ -336,11 +381,17 @@ class _HomeScreenState extends State<HomeScreen> {
                               children: [
                                 const Text(
                                   'FacePay Digital Balance',
-                                  style: TextStyle(color: Colors.white70, fontSize: 13),
+                                  style: TextStyle(
+                                    color: Colors.white70,
+                                    fontSize: 13,
+                                  ),
                                 ),
                                 const SizedBox(width: 8),
                                 Container(
-                                  padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+                                  padding: const EdgeInsets.symmetric(
+                                    horizontal: 6,
+                                    vertical: 2,
+                                  ),
                                   decoration: BoxDecoration(
                                     color: Colors.white.withValues(alpha: 0.2),
                                     borderRadius: BorderRadius.circular(4),
@@ -357,7 +408,11 @@ class _HomeScreenState extends State<HomeScreen> {
                                 ),
                               ],
                             ),
-                            const Icon(Icons.contactless_rounded, color: Colors.white70, size: 24),
+                            const Icon(
+                              Icons.contactless_rounded,
+                              color: Colors.white70,
+                              size: 24,
+                            ),
                           ],
                         ),
                         const SizedBox(height: 12),
@@ -379,11 +434,21 @@ class _HomeScreenState extends State<HomeScreen> {
                                 style: ElevatedButton.styleFrom(
                                   backgroundColor: Colors.white,
                                   foregroundColor: AppTheme.primary,
-                                  padding: const EdgeInsets.symmetric(vertical: 12),
-                                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+                                  padding: const EdgeInsets.symmetric(
+                                    vertical: 12,
+                                  ),
+                                  shape: RoundedRectangleBorder(
+                                    borderRadius: BorderRadius.circular(12),
+                                  ),
                                 ),
-                                icon: const Icon(Icons.qr_code_scanner_rounded, size: 20),
-                                label: const Text('Scan & Pay', style: TextStyle(fontWeight: FontWeight.bold)),
+                                icon: const Icon(
+                                  Icons.qr_code_scanner_rounded,
+                                  size: 20,
+                                ),
+                                label: const Text(
+                                  'Scan & Pay',
+                                  style: TextStyle(fontWeight: FontWeight.bold),
+                                ),
                                 onPressed: _navigateToScanQR,
                               ),
                             ),
@@ -392,14 +457,23 @@ class _HomeScreenState extends State<HomeScreen> {
                               flex: 2,
                               child: ElevatedButton.icon(
                                 style: ElevatedButton.styleFrom(
-                                  backgroundColor: Colors.white.withValues(alpha: 0.2),
+                                  backgroundColor: Colors.white.withValues(
+                                    alpha: 0.2,
+                                  ),
                                   foregroundColor: Colors.white,
-                                  padding: const EdgeInsets.symmetric(vertical: 12),
-                                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+                                  padding: const EdgeInsets.symmetric(
+                                    vertical: 12,
+                                  ),
+                                  shape: RoundedRectangleBorder(
+                                    borderRadius: BorderRadius.circular(12),
+                                  ),
                                   elevation: 0,
                                 ),
                                 icon: const Icon(Icons.send_rounded, size: 18),
-                                label: const Text('Send', style: TextStyle(fontWeight: FontWeight.bold)),
+                                label: const Text(
+                                  'Send',
+                                  style: TextStyle(fontWeight: FontWeight.bold),
+                                ),
                                 onPressed: _openSendMoneyDialog,
                               ),
                             ),
@@ -411,8 +485,14 @@ class _HomeScreenState extends State<HomeScreen> {
 
                   // Streak & Security Stats Ribbon
                   Container(
-                    margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-                    padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+                    margin: const EdgeInsets.symmetric(
+                      horizontal: 16,
+                      vertical: 12,
+                    ),
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 16,
+                      vertical: 12,
+                    ),
                     decoration: BoxDecoration(
                       color: Colors.white,
                       borderRadius: BorderRadius.circular(16),
@@ -433,14 +513,22 @@ class _HomeScreenState extends State<HomeScreen> {
                           value: '${_rewards.currentStreak}',
                           label: 'Streak',
                         ),
-                        Container(width: 1, height: 32, color: Colors.grey.shade200),
+                        Container(
+                          width: 1,
+                          height: 32,
+                          color: Colors.grey.shade200,
+                        ),
                         _buildStatItem(
                           icon: Icons.security_rounded,
                           iconColor: AppTheme.primary,
                           value: '${_rewards.totalFaceVerifiedTransactions}',
                           label: 'Face Verified',
                         ),
-                        Container(width: 1, height: 32, color: Colors.grey.shade200),
+                        Container(
+                          width: 1,
+                          height: 32,
+                          color: Colors.grey.shade200,
+                        ),
                         _buildStatItem(
                           icon: Icons.check_circle_outline_rounded,
                           iconColor: AppTheme.accent,
@@ -453,7 +541,10 @@ class _HomeScreenState extends State<HomeScreen> {
 
                   // Gamified Badges Horizontal Ribbon
                   Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 8),
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 20,
+                      vertical: 8,
+                    ),
                     child: Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
@@ -467,7 +558,11 @@ class _HomeScreenState extends State<HomeScreen> {
                         ),
                         Text(
                           '${_rewards.unlockedBadges.length}/${_rewards.badges.length}',
-                          style: const TextStyle(fontSize: 13, color: AppTheme.primary, fontWeight: FontWeight.bold),
+                          style: const TextStyle(
+                            fontSize: 13,
+                            color: AppTheme.primary,
+                            fontWeight: FontWeight.bold,
+                          ),
                         ),
                       ],
                     ),
@@ -503,7 +598,10 @@ class _HomeScreenState extends State<HomeScreen> {
                           onPressed: () async {
                             await Navigator.push(
                               context,
-                              MaterialPageRoute(builder: (context) => const TransactionHistoryScreen()),
+                              MaterialPageRoute(
+                                builder: (context) =>
+                                    const TransactionHistoryScreen(),
+                              ),
                             );
                             _loadDashboardData();
                           },
@@ -531,7 +629,8 @@ class _HomeScreenState extends State<HomeScreen> {
                           await Navigator.push(
                             context,
                             MaterialPageRoute(
-                              builder: (context) => TransactionDetailsScreen(transaction: tx),
+                              builder: (context) =>
+                                  TransactionDetailsScreen(transaction: tx),
                             ),
                           );
                           _loadDashboardData();
@@ -545,7 +644,10 @@ class _HomeScreenState extends State<HomeScreen> {
         backgroundColor: AppTheme.primary,
         foregroundColor: Colors.white,
         icon: const Icon(Icons.qr_code_scanner_rounded),
-        label: const Text('Scan QR', style: TextStyle(fontWeight: FontWeight.bold)),
+        label: const Text(
+          'Scan QR',
+          style: TextStyle(fontWeight: FontWeight.bold),
+        ),
         onPressed: _navigateToScanQR,
       ),
     );
@@ -574,7 +676,10 @@ class _HomeScreenState extends State<HomeScreen> {
             ),
             Text(
               label,
-              style: const TextStyle(fontSize: 11, color: AppTheme.textSecondary),
+              style: const TextStyle(
+                fontSize: 11,
+                color: AppTheme.textSecondary,
+              ),
             ),
           ],
         ),

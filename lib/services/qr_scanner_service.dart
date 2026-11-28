@@ -81,9 +81,13 @@ class QRScannerService {
       final uri = Uri.parse(uriString);
       final params = uri.queryParameters;
 
-      final payeeName = params['pn'] != null ? Uri.decodeComponent(params['pn']!) : 'UPI Merchant';
+      final payeeName = params['pn'] != null
+          ? Uri.decodeComponent(params['pn']!)
+          : 'UPI Merchant';
       final payeeAddress = params['pa'] ?? 'payee@upi';
-      final note = params['tn'] != null ? Uri.decodeComponent(params['tn']!) : null;
+      final note = params['tn'] != null
+          ? Uri.decodeComponent(params['tn']!)
+          : null;
       final currency = params['cu'] ?? 'INR';
       final transactionRef = params['tr'];
 
@@ -125,7 +129,8 @@ class QRScannerService {
         ),
         amount: 150.00,
         note: 'Afternoon Snacks & Coffee',
-        rawData: 'upi://pay?pa=cafeteria@sharda.upi&pn=Campus%20Cafeteria&am=150.00&cu=INR&tn=Afternoon%20Snacks%20%26%20Coffee',
+        rawData:
+            'upi://pay?pa=cafeteria@sharda.upi&pn=Campus%20Cafeteria&am=150.00&cu=INR&tn=Afternoon%20Snacks%20%26%20Coffee',
       ),
       const QRPaymentData(
         merchant: Merchant(
@@ -136,7 +141,8 @@ class QRScannerService {
         ),
         amount: 1200.00,
         note: 'Wireless Keyboard & Mouse',
-        rawData: 'upi://pay?pa=techworld@okhdfcbank&pn=Tech%20World%20Electronics&am=1200.00&cu=INR&tn=Wireless%20Keyboard%20%26%20Mouse',
+        rawData:
+            'upi://pay?pa=techworld@okhdfcbank&pn=Tech%20World%20Electronics&am=1200.00&cu=INR&tn=Wireless%20Keyboard%20%26%20Mouse',
       ),
       const QRPaymentData(
         merchant: Merchant(
@@ -147,7 +153,8 @@ class QRScannerService {
         ),
         amount: 480.00,
         note: 'PBL-3 Engineering Reference Guides',
-        rawData: 'upi://pay?pa=books@icici&pn=University%20Bookstore&am=480.00&cu=INR&tn=PBL-3%20Engineering%20Reference%20Guides',
+        rawData:
+            'upi://pay?pa=books@icici&pn=University%20Bookstore&am=480.00&cu=INR&tn=PBL-3%20Engineering%20Reference%20Guides',
       ),
       const QRPaymentData(
         merchant: Merchant(
@@ -158,7 +165,8 @@ class QRScannerService {
         ),
         amount: 2500.00,
         note: 'Annual Developer Cloud Subscription',
-        rawData: 'upi://pay?pa=billing@cloudsys.upi&pn=Global%20Cloud%20Systems&am=2500.00&cu=INR&tn=Annual%20Developer%20Cloud%20Subscription',
+        rawData:
+            'upi://pay?pa=billing@cloudsys.upi&pn=Global%20Cloud%20Systems&am=2500.00&cu=INR&tn=Annual%20Developer%20Cloud%20Subscription',
       ),
     ];
   }

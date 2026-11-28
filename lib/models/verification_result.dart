@@ -1,7 +1,4 @@
-enum VerificationType {
-  none,
-  livenessChallenge,
-}
+enum VerificationType { none, livenessChallenge }
 
 enum VerificationStatus {
   notRequired,
@@ -30,7 +27,9 @@ class VerificationResult {
     required this.timestamp,
   });
 
-  bool get isSuccessful => status == VerificationStatus.passed || status == VerificationStatus.notRequired;
+  bool get isSuccessful =>
+      status == VerificationStatus.passed ||
+      status == VerificationStatus.notRequired;
 
   Map<String, dynamic> toJson() => {
     'status': status.name,
@@ -41,15 +40,18 @@ class VerificationResult {
     'timestamp': timestamp.toIso8601String(),
   };
 
-  factory VerificationResult.fromJson(Map<String, dynamic> json) => VerificationResult(
-    status: VerificationStatus.values.firstWhere(
-      (e) => e.name == json['status'],
-      orElse: () => VerificationStatus.notRequired,
-    ),
-    message: json['message'] as String? ?? '',
-    attemptsUsed: json['attemptsUsed'] as int? ?? 1,
-    blinkPassed: json['blinkPassed'] as bool? ?? false,
-    headTurnPassed: json['headTurnPassed'] as bool? ?? false,
-    timestamp: DateTime.tryParse(json['timestamp'] as String? ?? '') ?? DateTime.now(),
-  );
+  factory VerificationResult.fromJson(Map<String, dynamic> json) =>
+      VerificationResult(
+        status: VerificationStatus.values.firstWhere(
+          (e) => e.name == json['status'],
+          orElse: () => VerificationStatus.notRequired,
+        ),
+        message: json['message'] as String? ?? '',
+        attemptsUsed: json['attemptsUsed'] as int? ?? 1,
+        blinkPassed: json['blinkPassed'] as bool? ?? false,
+        headTurnPassed: json['headTurnPassed'] as bool? ?? false,
+        timestamp:
+            DateTime.tryParse(json['timestamp'] as String? ?? '') ??
+            DateTime.now(),
+      );
 }

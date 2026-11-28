@@ -6,10 +6,7 @@ import 'payment_validation_service.dart';
 import 'transaction_storage_service.dart';
 import 'rewards_service.dart';
 
-enum PaymentGatewayMode {
-  facepaySimulator,
-  razorpayTestSandbox,
-}
+enum PaymentGatewayMode { facepaySimulator, razorpayTestSandbox }
 
 class PaymentProcessResult {
   final bool isSuccess;
@@ -44,7 +41,8 @@ class PaymentService {
     String? customIdempotencyKey,
     PaymentGatewayMode gatewayMode = PaymentGatewayMode.facepaySimulator,
   }) async {
-    final idempotencyKey = customIdempotencyKey ??
+    final idempotencyKey =
+        customIdempotencyKey ??
         PaymentValidationService.generateIdempotencyKey(
           userId: 'user_aditya',
           merchantVpa: merchant.id,
@@ -60,7 +58,9 @@ class PaymentService {
         amount: amount,
         timestamp: DateTime.now(),
         status: PaymentStatus.failed,
-        verificationRequired: PaymentValidationService.requiresFaceVerification(amount),
+        verificationRequired: PaymentValidationService.requiresFaceVerification(
+          amount,
+        ),
         verificationResult: verificationResult,
         failureReason: 'Duplicate payment submission in progress. Please wait.',
         idempotencyKey: idempotencyKey,
@@ -77,7 +77,9 @@ class PaymentService {
 
     try {
       // 1. Re-validate amount
-      final valResult = PaymentValidationService.validateAmount(amount.toString());
+      final valResult = PaymentValidationService.validateAmount(
+        amount.toString(),
+      );
       if (!valResult.isValid) {
         final failedTx = PaymentTransaction(
           id: 'FP-ERR-${_uuid.v4().substring(0, 8).toUpperCase()}',
@@ -85,7 +87,8 @@ class PaymentService {
           amount: amount,
           timestamp: DateTime.now(),
           status: PaymentStatus.failed,
-          verificationRequired: PaymentValidationService.requiresFaceVerification(amount),
+          verificationRequired:
+              PaymentValidationService.requiresFaceVerification(amount),
           verificationResult: verificationResult,
           failureReason: valResult.errorMessage ?? 'Invalid payment amount',
           idempotencyKey: idempotencyKey,
@@ -102,11 +105,13 @@ class PaymentService {
       }
 
       final sanitizedAmount = valResult.parsedAmount!;
-      final requiresVerification = PaymentValidationService.requiresFaceVerification(sanitizedAmount);
+      final requiresVerification =
+          PaymentValidationService.requiresFaceVerification(sanitizedAmount);
 
       // 2. Strict Threshold Enforcement (Rule A & Rule B)
       if (requiresVerification) {
-        if (verificationResult == null || verificationResult.status != VerificationStatus.passed) {
+        if (verificationResult == null ||
+            verificationResult.status != VerificationStatus.passed) {
           final failedTx = PaymentTransaction(
             id: 'FP-BLOCKED-${_uuid.v4().substring(0, 8).toUpperCase()}',
             merchant: merchant,
@@ -115,7 +120,8 @@ class PaymentService {
             status: PaymentStatus.verificationFailed,
             verificationRequired: true,
             verificationResult: verificationResult,
-            failureReason: 'Mandatory face liveness verification not satisfied for transactions exceeding ₹500.',
+            failureReason:
+                'Mandatory face liveness verification not satisfied for transactions exceeding ₹500.',
             idempotencyKey: idempotencyKey,
             isDemo: true,
             transactionNote: transactionNote,
@@ -125,7 +131,8 @@ class PaymentService {
           return PaymentProcessResult(
             isSuccess: false,
             transaction: failedTx,
-            message: 'Security Verification Failed: Payments above ₹500 require verified face liveness.',
+            message:
+                'Security Verification Failed: Payments above ₹500 require verified face liveness.',
           );
         }
       }
@@ -141,7 +148,8 @@ class PaymentService {
           status: PaymentStatus.failed,
           verificationRequired: requiresVerification,
           verificationResult: verificationResult,
-          failureReason: 'Insufficient wallet balance (Available: ₹${currentBalance.toStringAsFixed(2)})',
+          failureReason:
+              'Insufficient wallet balance (Available: ₹${currentBalance.toStringAsFixed(2)})',
           idempotencyKey: idempotencyKey,
           isDemo: true,
           transactionNote: transactionNote,
@@ -151,7 +159,8 @@ class PaymentService {
         return PaymentProcessResult(
           isSuccess: false,
           transaction: failedTx,
-          message: 'Insufficient balance. Available: ₹${currentBalance.toStringAsFixed(2)}',
+          message:
+              'Insufficient balance. Available: ₹${currentBalance.toStringAsFixed(2)}',
         );
       }
 
@@ -168,17 +177,20 @@ class PaymentService {
         timestamp: DateTime.now(),
         status: PaymentStatus.success,
         verificationRequired: requiresVerification,
-        verificationResult: verificationResult ?? VerificationResult(
-          status: VerificationStatus.notRequired,
-          message: 'Normal demonstration checkout (<= ₹500)',
-          timestamp: DateTime.now(),
-        ),
+        verificationResult:
+            verificationResult ??
+            VerificationResult(
+              status: VerificationStatus.notRequired,
+              message: 'Normal demonstration checkout (<= ₹500)',
+              timestamp: DateTime.now(),
+            ),
         paymentMethod: gatewayMode == PaymentGatewayMode.razorpayTestSandbox
             ? 'Razorpay Sandbox (Simulated Test Mode)'
             : 'FacePay Secure Simulator (Demo)',
         isDemo: true,
         idempotencyKey: idempotencyKey,
-        providerReference: 'SIM-UPI-${_uuid.v4().substring(0, 10).toUpperCase()}',
+        providerReference:
+            'SIM-UPI-${_uuid.v4().substring(0, 10).toUpperCase()}',
         transactionNote: transactionNote,
       );
 
@@ -189,7 +201,8 @@ class PaymentService {
       return PaymentProcessResult(
         isSuccess: true,
         transaction: successTx,
-        message: 'Payment of ₹${sanitizedAmount.toStringAsFixed(2)} authorized successfully!',
+        message:
+            'Payment of ₹${sanitizedAmount.toStringAsFixed(2)} authorized successfully!',
       );
     } finally {
       _inFlightKeys.remove(idempotencyKey);

@@ -17,10 +17,12 @@ class PaymentResultScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final isSuccess = transaction.status == PaymentStatus.success;
-    final displayMessage = message ??
+    final displayMessage =
+        message ??
         (isSuccess
             ? 'Your payment was authorized successfully!'
-            : (transaction.failureReason ?? 'Transaction could not be authorized.'));
+            : (transaction.failureReason ??
+                  'Transaction could not be authorized.'));
 
     return PopScope(
       canPop: false,
@@ -55,18 +57,24 @@ class PaymentResultScreen extends StatelessWidget {
                                   ? Icons.check_circle_rounded
                                   : Icons.highlight_off_rounded,
                               size: 72,
-                              color: isSuccess ? AppTheme.accent : AppTheme.danger,
+                              color: isSuccess
+                                  ? AppTheme.accent
+                                  : AppTheme.danger,
                             ),
                           ),
                           const SizedBox(height: 20),
 
                           // Title
                           Text(
-                            isSuccess ? 'Payment Authorized!' : 'Payment Not Completed',
+                            isSuccess
+                                ? 'Payment Authorized!'
+                                : 'Payment Not Completed',
                             style: TextStyle(
                               fontSize: 22,
                               fontWeight: FontWeight.bold,
-                              color: isSuccess ? AppTheme.accent : AppTheme.danger,
+                              color: isSuccess
+                                  ? AppTheme.accent
+                                  : AppTheme.danger,
                             ),
                           ),
                           const SizedBox(height: 10),
@@ -84,7 +92,10 @@ class PaymentResultScreen extends StatelessWidget {
 
                           // Mandatory Fintech Distinction Banner (Section 3, 9, 17)
                           Container(
-                            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 14,
+                              vertical: 8,
+                            ),
                             decoration: BoxDecoration(
                               color: Colors.amber.shade50,
                               borderRadius: BorderRadius.circular(10),
@@ -92,7 +103,11 @@ class PaymentResultScreen extends StatelessWidget {
                             ),
                             child: Row(
                               children: [
-                                Icon(Icons.info_outline, size: 18, color: Colors.amber.shade800),
+                                Icon(
+                                  Icons.info_outline,
+                                  size: 18,
+                                  color: Colors.amber.shade800,
+                                ),
                                 const SizedBox(width: 8),
                                 Expanded(
                                   child: Text(
@@ -111,14 +126,22 @@ class PaymentResultScreen extends StatelessWidget {
 
                           // Amount Card
                           Card(
-                            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(16),
+                            ),
                             child: Padding(
-                              padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 18),
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 20,
+                                vertical: 18,
+                              ),
                               child: Column(
                                 children: [
                                   const Text(
                                     'Amount',
-                                    style: TextStyle(color: AppTheme.textSecondary, fontSize: 13),
+                                    style: TextStyle(
+                                      color: AppTheme.textSecondary,
+                                      fontSize: 13,
+                                    ),
                                   ),
                                   const SizedBox(height: 4),
                                   Text(
@@ -131,54 +154,98 @@ class PaymentResultScreen extends StatelessWidget {
                                   ),
                                   const Divider(height: 24),
                                   Row(
-                                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                    mainAxisAlignment:
+                                        MainAxisAlignment.spaceBetween,
                                     children: [
-                                      const Text('To Merchant', style: TextStyle(color: AppTheme.textSecondary, fontSize: 13)),
+                                      const Text(
+                                        'To Merchant',
+                                        style: TextStyle(
+                                          color: AppTheme.textSecondary,
+                                          fontSize: 13,
+                                        ),
+                                      ),
                                       Text(
                                         transaction.merchant.name,
-                                        style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 13),
+                                        style: const TextStyle(
+                                          fontWeight: FontWeight.bold,
+                                          fontSize: 13,
+                                        ),
                                       ),
                                     ],
                                   ),
                                   const SizedBox(height: 8),
                                   Row(
-                                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                    mainAxisAlignment:
+                                        MainAxisAlignment.spaceBetween,
                                     children: [
-                                      const Text('Transaction ID', style: TextStyle(color: AppTheme.textSecondary, fontSize: 13)),
+                                      const Text(
+                                        'Transaction ID',
+                                        style: TextStyle(
+                                          color: AppTheme.textSecondary,
+                                          fontSize: 13,
+                                        ),
+                                      ),
                                       Text(
                                         transaction.id,
-                                        style: const TextStyle(fontFamily: 'monospace', fontSize: 11),
+                                        style: const TextStyle(
+                                          fontFamily: 'monospace',
+                                          fontSize: 11,
+                                        ),
                                       ),
                                     ],
                                   ),
                                   const SizedBox(height: 8),
                                   Row(
-                                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                    mainAxisAlignment:
+                                        MainAxisAlignment.spaceBetween,
                                     children: [
-                                      const Text('Security Check', style: TextStyle(color: AppTheme.textSecondary, fontSize: 13)),
+                                      const Text(
+                                        'Security Check',
+                                        style: TextStyle(
+                                          color: AppTheme.textSecondary,
+                                          fontSize: 13,
+                                        ),
+                                      ),
                                       Text(
                                         transaction.verificationRequired
-                                            ? (transaction.verificationResult?.isSuccessful == true ? 'Face Verified (Pass)' : 'Verification Blocked')
+                                            ? (transaction
+                                                          .verificationResult
+                                                          ?.isSuccessful ==
+                                                      true
+                                                  ? 'Face Verified (Pass)'
+                                                  : 'Verification Blocked')
                                             : 'Standard Flow (<= ₹500)',
                                         style: TextStyle(
                                           fontWeight: FontWeight.w600,
                                           fontSize: 12,
-                                          color: transaction.verificationRequired
+                                          color:
+                                              transaction.verificationRequired
                                               ? AppTheme.accent
                                               : AppTheme.textSecondary,
                                         ),
                                       ),
                                     ],
                                   ),
-                                  if (transaction.providerReference != null) ...[
+                                  if (transaction.providerReference !=
+                                      null) ...[
                                     const SizedBox(height: 8),
                                     Row(
-                                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                      mainAxisAlignment:
+                                          MainAxisAlignment.spaceBetween,
                                       children: [
-                                        const Text('Reference', style: TextStyle(color: AppTheme.textSecondary, fontSize: 13)),
+                                        const Text(
+                                          'Reference',
+                                          style: TextStyle(
+                                            color: AppTheme.textSecondary,
+                                            fontSize: 13,
+                                          ),
+                                        ),
                                         Text(
                                           transaction.providerReference!,
-                                          style: const TextStyle(fontFamily: 'monospace', fontSize: 11),
+                                          style: const TextStyle(
+                                            fontFamily: 'monospace',
+                                            fontSize: 11,
+                                          ),
                                         ),
                                       ],
                                     ),

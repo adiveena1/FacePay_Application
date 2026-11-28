@@ -67,9 +67,11 @@ class FirebaseService {
           .collection('transactions')
           .orderBy('timestamp', descending: true)
           .snapshots()
-          .map((snapshot) => snapshot.docs
-              .map((doc) => PaymentTransaction.fromJson(doc.data()))
-              .toList());
+          .map(
+            (snapshot) => snapshot.docs
+                .map((doc) => PaymentTransaction.fromJson(doc.data()))
+                .toList(),
+          );
     } catch (e) {
       return null;
     }

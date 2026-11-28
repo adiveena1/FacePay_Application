@@ -40,13 +40,16 @@ class _QRScannerScreenState extends State<QRScannerScreen> {
     if (parsedData != null) {
       Navigator.of(context).pushReplacement(
         MaterialPageRoute(
-          builder: (context) => PaymentConfirmationScreen(qrPaymentData: parsedData),
+          builder: (context) =>
+              PaymentConfirmationScreen(qrPaymentData: parsedData),
         ),
       );
     } else {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
-          content: Text('Invalid QR code format. Please scan a valid payment QR.'),
+          content: Text(
+            'Invalid QR code format. Please scan a valid payment QR.',
+          ),
           backgroundColor: AppTheme.danger,
         ),
       );
@@ -72,7 +75,11 @@ class _QRScannerScreenState extends State<QRScannerScreen> {
               children: [
                 const Row(
                   children: [
-                    Icon(Icons.science_rounded, color: AppTheme.primary, size: 24),
+                    Icon(
+                      Icons.science_rounded,
+                      color: AppTheme.primary,
+                      size: 24,
+                    ),
                     SizedBox(width: 8),
                     Text(
                       'Select Test Demo QR',
@@ -104,8 +111,12 @@ class _QRScannerScreenState extends State<QRScannerScreen> {
                             ? AppTheme.primary.withAlpha(25)
                             : AppTheme.accent.withAlpha(25),
                         child: Icon(
-                          isAboveThreshold ? Icons.face_rounded : Icons.flash_on_rounded,
-                          color: isAboveThreshold ? AppTheme.primary : AppTheme.accent,
+                          isAboveThreshold
+                              ? Icons.face_rounded
+                              : Icons.flash_on_rounded,
+                          color: isAboveThreshold
+                              ? AppTheme.primary
+                              : AppTheme.accent,
                         ),
                       ),
                       title: Text(
@@ -118,7 +129,9 @@ class _QRScannerScreenState extends State<QRScannerScreen> {
                         style: TextStyle(
                           fontWeight: FontWeight.w800,
                           fontSize: 16,
-                          color: isAboveThreshold ? AppTheme.primary : AppTheme.textPrimary,
+                          color: isAboveThreshold
+                              ? AppTheme.primary
+                              : AppTheme.textPrimary,
                         ),
                       ),
                       onTap: () {
@@ -176,7 +189,11 @@ class _QRScannerScreenState extends State<QRScannerScreen> {
                   child: Column(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      const Icon(Icons.camera_alt_outlined, size: 64, color: Colors.white54),
+                      const Icon(
+                        Icons.camera_alt_outlined,
+                        size: 64,
+                        color: Colors.white54,
+                      ),
                       const SizedBox(height: 16),
                       Text(
                         'Camera error: ${error.errorCode.name}',
@@ -235,9 +252,14 @@ class _QRScannerScreenState extends State<QRScannerScreen> {
                 backgroundColor: AppTheme.surface,
                 foregroundColor: AppTheme.textPrimary,
                 padding: const EdgeInsets.symmetric(vertical: 14),
-                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(14),
+                ),
               ),
-              icon: const Icon(Icons.developer_mode_rounded, color: AppTheme.primary),
+              icon: const Icon(
+                Icons.developer_mode_rounded,
+                color: AppTheme.primary,
+              ),
               label: const Text(
                 'Demo / Test QR Presets',
                 style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16),

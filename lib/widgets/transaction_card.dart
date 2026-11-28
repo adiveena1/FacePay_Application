@@ -8,11 +8,7 @@ class TransactionCard extends StatelessWidget {
   final PaymentTransaction transaction;
   final VoidCallback? onTap;
 
-  const TransactionCard({
-    super.key,
-    required this.transaction,
-    this.onTap,
-  });
+  const TransactionCard({super.key, required this.transaction, this.onTap});
 
   @override
   Widget build(BuildContext context) {
@@ -102,7 +98,10 @@ class TransactionCard extends StatelessWidget {
                     // Face Verification tag if required
                     if (transaction.verificationRequired)
                       Container(
-                        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 8,
+                          vertical: 2,
+                        ),
                         decoration: BoxDecoration(
                           color: AppTheme.primary.withAlpha(20),
                           borderRadius: BorderRadius.circular(6),
@@ -110,7 +109,11 @@ class TransactionCard extends StatelessWidget {
                         child: const Row(
                           mainAxisSize: MainAxisSize.min,
                           children: [
-                            Icon(Icons.face_retouching_natural, size: 12, color: AppTheme.primary),
+                            Icon(
+                              Icons.face_retouching_natural,
+                              size: 12,
+                              color: AppTheme.primary,
+                            ),
                             SizedBox(width: 4),
                             Text(
                               'Face Liveness Verified',

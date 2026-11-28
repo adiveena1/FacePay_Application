@@ -14,9 +14,13 @@ class AuthScreen extends StatefulWidget {
 class _AuthScreenState extends State<AuthScreen> {
   bool _isSignUp = false;
   bool _isObscurePassword = true;
-  final _emailController = TextEditingController(text: 'adityaveena1@gmail.com');
+  final _emailController = TextEditingController(
+    text: 'adityaveena1@gmail.com',
+  );
   final _passwordController = TextEditingController(text: 'FacePay#2026');
-  final _nameController = TextEditingController(text: AppConstants.defaultUserName);
+  final _nameController = TextEditingController(
+    text: AppConstants.defaultUserName,
+  );
   final _formKey = GlobalKey<FormState>();
   bool _isLoading = false;
 
@@ -83,7 +87,11 @@ class _AuthScreenState extends State<AuthScreen> {
                         ),
                       ],
                     ),
-                    child: const Icon(Icons.face_retouching_natural, color: Colors.white, size: 36),
+                    child: const Icon(
+                      Icons.face_retouching_natural,
+                      color: Colors.white,
+                      size: 36,
+                    ),
                   ),
                   const SizedBox(height: 16),
                   Text(
@@ -98,7 +106,10 @@ class _AuthScreenState extends State<AuthScreen> {
                   const Text(
                     'Biometric Security for Everyday UPI Payments',
                     textAlign: TextAlign.center,
-                    style: TextStyle(fontSize: 13, color: AppTheme.textSecondary),
+                    style: TextStyle(
+                      fontSize: 13,
+                      color: AppTheme.textSecondary,
+                    ),
                   ),
                   const SizedBox(height: 32),
 
@@ -120,7 +131,9 @@ class _AuthScreenState extends State<AuthScreen> {
                       crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: [
                         Text(
-                          _isSignUp ? 'Create FacePay Account' : 'Sign In to FacePay',
+                          _isSignUp
+                              ? 'Create FacePay Account'
+                              : 'Sign In to FacePay',
                           style: const TextStyle(
                             fontSize: 18,
                             fontWeight: FontWeight.bold,
@@ -136,9 +149,13 @@ class _AuthScreenState extends State<AuthScreen> {
                             decoration: InputDecoration(
                               labelText: 'Full Name',
                               prefixIcon: const Icon(Icons.person_outline),
-                              border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
+                              border: OutlineInputBorder(
+                                borderRadius: BorderRadius.circular(12),
+                              ),
                             ),
-                            validator: (v) => v == null || v.isEmpty ? 'Please enter name' : null,
+                            validator: (v) => v == null || v.isEmpty
+                                ? 'Please enter name'
+                                : null,
                           ),
                           const SizedBox(height: 16),
                         ],
@@ -150,11 +167,17 @@ class _AuthScreenState extends State<AuthScreen> {
                           decoration: InputDecoration(
                             labelText: 'Email Address',
                             prefixIcon: const Icon(Icons.email_outlined),
-                            border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
+                            border: OutlineInputBorder(
+                              borderRadius: BorderRadius.circular(12),
+                            ),
                           ),
                           validator: (v) {
-                            if (v == null || v.isEmpty) return 'Please enter email';
-                            if (!v.contains('@') || !v.contains('.')) return 'Enter valid email address';
+                            if (v == null || v.isEmpty) {
+                              return 'Please enter email';
+                            }
+                            if (!v.contains('@') || !v.contains('.')) {
+                              return 'Enter valid email address';
+                            }
                             return null;
                           },
                         ),
@@ -168,12 +191,22 @@ class _AuthScreenState extends State<AuthScreen> {
                             labelText: 'Password',
                             prefixIcon: const Icon(Icons.lock_outline),
                             suffixIcon: IconButton(
-                              icon: Icon(_isObscurePassword ? Icons.visibility_off : Icons.visibility),
-                              onPressed: () => setState(() => _isObscurePassword = !_isObscurePassword),
+                              icon: Icon(
+                                _isObscurePassword
+                                    ? Icons.visibility_off
+                                    : Icons.visibility,
+                              ),
+                              onPressed: () => setState(
+                                () => _isObscurePassword = !_isObscurePassword,
+                              ),
                             ),
-                            border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
+                            border: OutlineInputBorder(
+                              borderRadius: BorderRadius.circular(12),
+                            ),
                           ),
-                          validator: (v) => v == null || v.length < 6 ? 'Password must be at least 6 characters' : null,
+                          validator: (v) => v == null || v.length < 6
+                              ? 'Password must be at least 6 characters'
+                              : null,
                         ),
                         const SizedBox(height: 24),
 
@@ -187,10 +220,16 @@ class _AuthScreenState extends State<AuthScreen> {
 
                         // Toggle Sign In / Sign Up
                         TextButton(
-                          onPressed: () => setState(() => _isSignUp = !_isSignUp),
+                          onPressed: () =>
+                              setState(() => _isSignUp = !_isSignUp),
                           child: Text(
-                            _isSignUp ? 'Already have an account? Sign In' : 'New to FacePay? Create Account',
-                            style: const TextStyle(color: AppTheme.primary, fontSize: 13),
+                            _isSignUp
+                                ? 'Already have an account? Sign In'
+                                : 'New to FacePay? Create Account',
+                            style: const TextStyle(
+                              color: AppTheme.primary,
+                              fontSize: 13,
+                            ),
                           ),
                         ),
                       ],
@@ -201,18 +240,27 @@ class _AuthScreenState extends State<AuthScreen> {
 
                   // Labeled Fast Demo Mode Login for Evaluators & Teachers
                   Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 16,
+                      vertical: 12,
+                    ),
                     decoration: BoxDecoration(
                       color: AppTheme.accent.withValues(alpha: 0.08),
                       borderRadius: BorderRadius.circular(12),
-                      border: Border.all(color: AppTheme.accent.withValues(alpha: 0.3)),
+                      border: Border.all(
+                        color: AppTheme.accent.withValues(alpha: 0.3),
+                      ),
                     ),
                     child: Column(
                       children: [
                         const Row(
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: [
-                            Icon(Icons.science_outlined, size: 16, color: AppTheme.accent),
+                            Icon(
+                              Icons.science_outlined,
+                              size: 16,
+                              color: AppTheme.accent,
+                            ),
                             SizedBox(width: 6),
                             Text(
                               'DEMONSTRATION & EVALUATION MODE',
@@ -229,15 +277,27 @@ class _AuthScreenState extends State<AuthScreen> {
                         const Text(
                           'Pre-loads ₹25,000 demo wallet balance with active face liveness challenge support.',
                           textAlign: TextAlign.center,
-                          style: TextStyle(fontSize: 11, color: AppTheme.textSecondary),
+                          style: TextStyle(
+                            fontSize: 11,
+                            color: AppTheme.textSecondary,
+                          ),
                         ),
                         const SizedBox(height: 10),
                         OutlinedButton.icon(
-                          icon: const Icon(Icons.bolt, size: 16, color: AppTheme.accent),
-                          label: const Text('One-Click Demo Sign-In', style: TextStyle(color: AppTheme.accent)),
+                          icon: const Icon(
+                            Icons.bolt,
+                            size: 16,
+                            color: AppTheme.accent,
+                          ),
+                          label: const Text(
+                            'One-Click Demo Sign-In',
+                            style: TextStyle(color: AppTheme.accent),
+                          ),
                           style: OutlinedButton.styleFrom(
                             side: const BorderSide(color: AppTheme.accent),
-                            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(10),
+                            ),
                           ),
                           onPressed: _handleDemoLogin,
                         ),

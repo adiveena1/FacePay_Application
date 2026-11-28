@@ -6,17 +6,16 @@ import '../core/theme/app_theme.dart';
 class SettingsScreen extends StatelessWidget {
   final VoidCallback onDataReset;
 
-  const SettingsScreen({
-    super.key,
-    required this.onDataReset,
-  });
+  const SettingsScreen({super.key, required this.onDataReset});
 
   void _showClearHistoryDialog(BuildContext context) {
     showDialog(
       context: context,
       builder: (ctx) => AlertDialog(
         title: const Text('Clear Transaction History?'),
-        content: const Text('All your past transaction records will be permanently deleted from this device.'),
+        content: const Text(
+          'All your past transaction records will be permanently deleted from this device.',
+        ),
         actions: [
           TextButton(
             child: const Text('Cancel'),
@@ -76,9 +75,7 @@ class SettingsScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('Settings & Privacy'),
-      ),
+      appBar: AppBar(title: const Text('Settings & Privacy')),
       body: ListView(
         padding: const EdgeInsets.all(16.0),
         children: [
@@ -91,11 +88,18 @@ class SettingsScreen extends StatelessWidget {
                 children: [
                   const Row(
                     children: [
-                      Icon(Icons.shield_outlined, color: AppTheme.primary, size: 24),
+                      Icon(
+                        Icons.shield_outlined,
+                        color: AppTheme.primary,
+                        size: 24,
+                      ),
                       SizedBox(width: 8),
                       Text(
                         'Security Threshold Rules',
-                        style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+                        style: TextStyle(
+                          fontSize: 16,
+                          fontWeight: FontWeight.bold,
+                        ),
                       ),
                     ],
                   ),
@@ -109,7 +113,11 @@ class SettingsScreen extends StatelessWidget {
                     '• Transactions <= ₹500.00: Normal fast prototype flow\n'
                     '• Transactions > ₹500.00: On-device face liveness verification (Blink + Turn challenge)\n'
                     '• Max attempts allowed: 3 retries',
-                    style: TextStyle(color: AppTheme.textSecondary, fontSize: 13, height: 1.4),
+                    style: TextStyle(
+                      color: AppTheme.textSecondary,
+                      fontSize: 13,
+                      height: 1.4,
+                    ),
                   ),
                 ],
               ),
@@ -126,11 +134,18 @@ class SettingsScreen extends StatelessWidget {
                 children: [
                   const Row(
                     children: [
-                      Icon(Icons.privacy_tip_rounded, color: AppTheme.accent, size: 24),
+                      Icon(
+                        Icons.privacy_tip_rounded,
+                        color: AppTheme.accent,
+                        size: 24,
+                      ),
                       SizedBox(width: 8),
                       Text(
                         'Biometric Privacy Notice',
-                        style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+                        style: TextStyle(
+                          fontSize: 16,
+                          fontWeight: FontWeight.bold,
+                        ),
                       ),
                     ],
                   ),
@@ -145,7 +160,11 @@ class SettingsScreen extends StatelessWidget {
                     '2. Zero Remote Biometrics: No facial photographs, video streams, or raw face data are uploaded or logged.\n'
                     '3. Prototype Clarification: FacePay performs passive & active liveness verification (not full 1:1 facial identity matching).\n'
                     '4. Test Simulation: All payments operate in sandbox/test simulation mode.',
-                    style: TextStyle(color: AppTheme.textSecondary, fontSize: 13, height: 1.4),
+                    style: TextStyle(
+                      color: AppTheme.textSecondary,
+                      fontSize: 13,
+                      height: 1.4,
+                    ),
                   ),
                 ],
               ),
@@ -158,17 +177,27 @@ class SettingsScreen extends StatelessWidget {
             child: Column(
               children: [
                 ListTile(
-                  leading: const Icon(Icons.delete_sweep_rounded, color: Colors.orange),
+                  leading: const Icon(
+                    Icons.delete_sweep_rounded,
+                    color: Colors.orange,
+                  ),
                   title: const Text('Clear Transaction History'),
-                  subtitle: const Text('Erase locally recorded payment receipts'),
+                  subtitle: const Text(
+                    'Erase locally recorded payment receipts',
+                  ),
                   trailing: const Icon(Icons.chevron_right),
                   onTap: () => _showClearHistoryDialog(context),
                 ),
                 const Divider(height: 1),
                 ListTile(
-                  leading: const Icon(Icons.restart_alt_rounded, color: AppTheme.danger),
+                  leading: const Icon(
+                    Icons.restart_alt_rounded,
+                    color: AppTheme.danger,
+                  ),
                   title: const Text('Reset All Demo Data'),
-                  subtitle: const Text('Restore initial ₹25,000 balance and badges'),
+                  subtitle: const Text(
+                    'Restore initial ₹25,000 balance and badges',
+                  ),
                   trailing: const Icon(Icons.chevron_right),
                   onTap: () => _showResetDemoDataDialog(context),
                 ),
@@ -183,7 +212,10 @@ class SettingsScreen extends StatelessWidget {
               children: [
                 Text(
                   '${AppConstants.appName} v1.0.0',
-                  style: TextStyle(fontWeight: FontWeight.bold, color: AppTheme.textSecondary),
+                  style: TextStyle(
+                    fontWeight: FontWeight.bold,
+                    color: AppTheme.textSecondary,
+                  ),
                 ),
                 SizedBox(height: 2),
                 Text(

@@ -72,7 +72,8 @@ class _FaceVerificationScreenState extends State<FaceVerificationScreen> {
 
     final result = VerificationResult(
       status: VerificationStatus.timeout,
-      message: 'Face verification challenge timed out (15s limit exceeded). Payment authorization cancelled.',
+      message:
+          'Face verification challenge timed out (15s limit exceeded). Payment authorization cancelled.',
       attemptsUsed: _currentAttempt,
       timestamp: DateTime.now(),
     );
@@ -111,7 +112,8 @@ class _FaceVerificationScreenState extends State<FaceVerificationScreen> {
     } catch (e) {
       if (!mounted) return;
       setState(() {
-        _statusMessage = 'Camera initialization failed: $e. You can use simulation mode.';
+        _statusMessage =
+            'Camera initialization failed: $e. You can use simulation mode.';
       });
     }
   }
@@ -143,7 +145,9 @@ class _FaceVerificationScreenState extends State<FaceVerificationScreen> {
       }
 
       // Evaluate liveness through multi-frame challenge
-      final livenessState = _livenessService.processFaceFrame(status.primaryFace!);
+      final livenessState = _livenessService.processFaceFrame(
+        status.primaryFace!,
+      );
 
       setState(() {
         _latestLivenessState = livenessState;
@@ -165,7 +169,9 @@ class _FaceVerificationScreenState extends State<FaceVerificationScreen> {
 
     final camera = _cameraController!.description;
     final sensorOrientation = camera.sensorOrientation;
-    InputImageRotation? rotation = InputImageRotationValue.fromRawValue(sensorOrientation);
+    InputImageRotation? rotation = InputImageRotationValue.fromRawValue(
+      sensorOrientation,
+    );
     rotation ??= InputImageRotation.rotation0deg;
 
     // nv21 or yuv420
@@ -212,7 +218,8 @@ class _FaceVerificationScreenState extends State<FaceVerificationScreen> {
       setState(() {
         _currentAttempt++;
         _livenessService.resetChallenge();
-        _statusMessage = 'Attempt failed ($reason). Retrying attempt $_currentAttempt of ${AppConstants.maxVerificationAttempts}...';
+        _statusMessage =
+            'Attempt failed ($reason). Retrying attempt $_currentAttempt of ${AppConstants.maxVerificationAttempts}...';
       });
       _startCountdownTimer();
     } else {
@@ -221,7 +228,8 @@ class _FaceVerificationScreenState extends State<FaceVerificationScreen> {
       _stopCameraStream();
       final result = VerificationResult(
         status: VerificationStatus.exhaustedAttempts,
-        message: 'Exceeded maximum verification attempts (${AppConstants.maxVerificationAttempts}). Payment cancelled.',
+        message:
+            'Exceeded maximum verification attempts (${AppConstants.maxVerificationAttempts}). Payment cancelled.',
         attemptsUsed: _currentAttempt,
         timestamp: DateTime.now(),
       );
@@ -231,7 +239,8 @@ class _FaceVerificationScreenState extends State<FaceVerificationScreen> {
 
   void _stopCameraStream() {
     try {
-      if (_cameraController != null && _cameraController!.value.isStreamingImages) {
+      if (_cameraController != null &&
+          _cameraController!.value.isStreamingImages) {
         _cameraController!.stopImageStream();
       }
     } catch (_) {}
@@ -249,7 +258,8 @@ class _FaceVerificationScreenState extends State<FaceVerificationScreen> {
   @override
   Widget build(BuildContext context) {
     final progress = _latestLivenessState?.progress ?? 0.1;
-    final instruction = _latestLivenessState?.instruction ?? 'Look at front camera to start';
+    final instruction =
+        _latestLivenessState?.instruction ?? 'Look at front camera to start';
 
     return Scaffold(
       backgroundColor: Colors.black,
@@ -263,11 +273,13 @@ class _FaceVerificationScreenState extends State<FaceVerificationScreen> {
             icon: const Icon(Icons.close),
             onPressed: () {
               _hasTerminated = true;
-              Navigator.of(context).pop(VerificationResult(
-                status: VerificationStatus.cancelledByUser,
-                message: 'Verification cancelled by user',
-                timestamp: DateTime.now(),
-              ));
+              Navigator.of(context).pop(
+                VerificationResult(
+                  status: VerificationStatus.cancelledByUser,
+                  message: 'Verification cancelled by user',
+                  timestamp: DateTime.now(),
+                ),
+              );
             },
           ),
         ],
@@ -286,7 +298,11 @@ class _FaceVerificationScreenState extends State<FaceVerificationScreen> {
               ),
               child: Row(
                 children: [
-                  const Icon(Icons.shield_rounded, color: AppTheme.accent, size: 28),
+                  const Icon(
+                    Icons.shield_rounded,
+                    color: AppTheme.accent,
+                    size: 28,
+                  ),
                   const SizedBox(width: 12),
                   Expanded(
                     child: Column(
@@ -303,10 +319,7 @@ class _FaceVerificationScreenState extends State<FaceVerificationScreen> {
                         const SizedBox(height: 2),
                         const Text(
                           'Amount exceeds ₹500. On-device face liveness is mandatory.',
-                          style: TextStyle(
-                            color: Colors.white70,
-                            fontSize: 12,
-                          ),
+                          style: TextStyle(color: Colors.white70, fontSize: 12),
                         ),
                       ],
                     ),
@@ -343,7 +356,11 @@ class _FaceVerificationScreenState extends State<FaceVerificationScreen> {
                         child: const Column(
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: [
-                            Icon(Icons.face_retouching_natural, size: 80, color: Colors.white38),
+                            Icon(
+                              Icons.face_retouching_natural,
+                              size: 80,
+                              color: Colors.white38,
+                            ),
                             SizedBox(height: 12),
                             Text(
                               'Camera Preview Active',
@@ -386,7 +403,9 @@ class _FaceVerificationScreenState extends State<FaceVerificationScreen> {
                   LinearProgressIndicator(
                     value: progress,
                     backgroundColor: Colors.white10,
-                    valueColor: const AlwaysStoppedAnimation<Color>(AppTheme.accent),
+                    valueColor: const AlwaysStoppedAnimation<Color>(
+                      AppTheme.accent,
+                    ),
                     minHeight: 6,
                     borderRadius: BorderRadius.circular(4),
                   ),
@@ -408,10 +427,7 @@ class _FaceVerificationScreenState extends State<FaceVerificationScreen> {
                   Text(
                     _statusMessage,
                     textAlign: TextAlign.center,
-                    style: const TextStyle(
-                      color: Colors.white70,
-                      fontSize: 13,
-                    ),
+                    style: const TextStyle(color: Colors.white70, fontSize: 13),
                   ),
                   const SizedBox(height: 12),
 
@@ -420,7 +436,10 @@ class _FaceVerificationScreenState extends State<FaceVerificationScreen> {
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
                       Container(
-                        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 10,
+                          vertical: 4,
+                        ),
                         decoration: BoxDecoration(
                           color: Colors.white10,
                           borderRadius: BorderRadius.circular(12),
@@ -435,12 +454,19 @@ class _FaceVerificationScreenState extends State<FaceVerificationScreen> {
                       ),
                       const SizedBox(width: 8),
                       Container(
-                        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 10,
+                          vertical: 4,
+                        ),
                         decoration: BoxDecoration(
-                          color: _secondsRemaining <= 5 ? Colors.red.withAlpha(50) : Colors.amber.withAlpha(40),
+                          color: _secondsRemaining <= 5
+                              ? Colors.red.withAlpha(50)
+                              : Colors.amber.withAlpha(40),
                           borderRadius: BorderRadius.circular(12),
                           border: Border.all(
-                            color: _secondsRemaining <= 5 ? Colors.redAccent : Colors.amber,
+                            color: _secondsRemaining <= 5
+                                ? Colors.redAccent
+                                : Colors.amber,
                             width: 1,
                           ),
                         ),
@@ -450,13 +476,17 @@ class _FaceVerificationScreenState extends State<FaceVerificationScreen> {
                             Icon(
                               Icons.timer_outlined,
                               size: 13,
-                              color: _secondsRemaining <= 5 ? Colors.redAccent : Colors.amber,
+                              color: _secondsRemaining <= 5
+                                  ? Colors.redAccent
+                                  : Colors.amber,
                             ),
                             const SizedBox(width: 4),
                             Text(
                               '${_secondsRemaining}s',
                               style: TextStyle(
-                                color: _secondsRemaining <= 5 ? Colors.redAccent : Colors.amber,
+                                color: _secondsRemaining <= 5
+                                    ? Colors.redAccent
+                                    : Colors.amber,
                                 fontSize: 12,
                                 fontWeight: FontWeight.bold,
                               ),
@@ -507,7 +537,9 @@ class _FaceVerificationScreenState extends State<FaceVerificationScreen> {
                                 icon: Icons.highlight_off,
                                 isOutlined: true,
                                 color: Colors.white70,
-                                onPressed: () => _failCurrentAttempt('Simulated challenge mismatch'),
+                                onPressed: () => _failCurrentAttempt(
+                                  'Simulated challenge mismatch',
+                                ),
                               ),
                             ),
                             const SizedBox(width: 8),
