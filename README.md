@@ -1,7 +1,7 @@
 # FacePay — Secure Biometric Payment Application
 
 [![Flutter Analyze](https://img.shields.io/badge/Flutter%20Analyze-0%20Issues-brightgreen.svg)](https://flutter.dev)
-[![Automated Tests](https://img.shields.io/badge/Unit%20Tests-19%20Passed-success.svg)](https://flutter.dev)
+[![Automated Tests](https://img.shields.io/badge/Unit%20Tests-23%20Passed-success.svg)](https://flutter.dev)
 [![Platform](https://img.shields.io/badge/Platform-Android%20%7C%20Web-blue.svg)](https://flutter.dev)
 [![License](https://img.shields.io/badge/License-Academic%20PBL--3-orange.svg)]()
 
@@ -161,6 +161,7 @@ lib/
 │   ├── transaction_details_screen.dart  # Detailed receipt & provider reference
 │   └── transaction_history_screen.dart  # Paginated transaction log
 ├── services/
+│   ├── auth_session_service.dart        # Email login session & mail display-name extraction
 │   ├── face_detection_service.dart      # Google ML Kit FaceDetector wrapper
 │   ├── firebase_service.dart            # Cloud Firestore sync & offline resilience
 │   ├── liveness_service.dart            # Multi-frame blink & head turn heuristic engine
@@ -187,7 +188,7 @@ FacePay includes an extensive automated test suite covering all critical securit
 # Run static code analysis (0 issues enforced)
 flutter analyze
 
-# Execute all automated tests (19/19 tests)
+# Execute all automated tests (23/23 tests)
 flutter test
 ```
 

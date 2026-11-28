@@ -13,7 +13,7 @@ This guide outlines the exact, step-by-step instructions for submitting **FacePa
 - [x] Live Privacy Policy URL: `https://facepayapplication1.vercel.app/privacy-policy`
 - [x] Live Account Deletion URL: `https://facepayapplication1.vercel.app/account-deletion`
 - [x] Store Listing Assets (512x512 icon, 1024x500 feature graphic, 4 screenshots in `play_store_assets/`)
-- [x] Automated tests passing: 20/20 passed (`flutter test`)
+- [x] Automated tests passing: 23/23 passed (`flutter test`)
 - [x] Static analysis clean: 0 issues (`flutter analyze`)
 
 ---
@@ -43,9 +43,9 @@ Navigate to **Policy & Programs → App content**:
 - Select: **All or some functionality is restricted**.
 - Click **Add instructions**:
   - Name: `Demo & Reviewer Access`
-  - Username / Phone: `reviewer@facepay.test` (or select "One-Click Demo Mode")
-  - Password: `N/A - Tap 'One-Click Demo Login' on the initial authentication screen`
-  - Notes: `FacePay includes a full demonstration mode. On the Sign In screen, tap 'One-Click Demo Login' to enter the dashboard with a mock wallet pre-funded with ₹25,000. In-app facial verification challenges can be tested with real camera blinks or simulated using the 'Pass'/'Fail'/'Timeout' evaluator controls.`
+  - Username / Phone: `reviewer@facepay.test` (or use **One-Click Demo Sign-In**)
+  - Password: `N/A - Tap 'One-Click Demo Sign-In' on the initial Sign In screen`
+  - Notes: `FacePay launches directly on the Email Sign-In screen. Reviewers can enter any valid email + password (display name is derived from the email) or tap 'One-Click Demo Sign-In' to enter the dashboard with a mock wallet pre-funded with ₹25,000. In-app facial verification challenges can be tested with real camera blinks or simulated using the 'Pass'/'Fail'/'Timeout' evaluator controls.`
 - Click **Save**.
 
 ### 3. Ads

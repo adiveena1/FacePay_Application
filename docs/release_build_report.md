@@ -3,7 +3,7 @@
 **Generated Artifact:** Signed Android App Bundle (AAB)  
 **Artifact Path:** `build/app/outputs/bundle/release/app-release.aab`  
 **Secondary Artifact:** Signed Release APK (`build/app/outputs/flutter-apk/app-release.apk`)  
-**Date of Build:** November 28, 2026  
+**Date of Build:** November 29, 2026  
 **Signing Configuration:** Valid Release Upload Keystore Verified  
 
 ---
@@ -66,7 +66,7 @@
    ```bash
    flutter test
    ```
-   *Result:* **20/20 tests passed cleanly** (covers ₹500 boundary, paise conversion, VPA regex, idempotency, timeout, and account deletion).
+   *Result:* **23/23 tests passed cleanly** (covers ₹500 boundary, paise conversion, VPA regex, idempotency, timeout, email-derived authentication display name, and account deletion).
 
 3. **Code Formatting:**
    ```bash
