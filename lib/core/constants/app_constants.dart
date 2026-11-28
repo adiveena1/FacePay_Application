@@ -27,4 +27,8 @@ class AppConstants {
   static const String prefKeyTransactions = 'facepay_transactions_json';
   static const String prefKeyRewards = 'facepay_user_rewards';
   static const String prefKeyThreshold = 'facepay_verification_threshold';
+  static const String prefKeyUserEmail = 'facepay_user_email';
+  static const String prefKeyUserName = 'facepay_user_name';
+  static const String prefKeyUserId = 'facepay_user_id';
+  static const String prefKeyIsDemoUser = 'facepay_is_demo_user';
 }

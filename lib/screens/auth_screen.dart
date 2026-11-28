@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../core/constants/app_constants.dart';
 import '../core/theme/app_theme.dart';
+import '../services/auth_session_service.dart';
 import '../widgets/app_button.dart';
 import 'home_screen.dart';
 
@@ -14,13 +15,9 @@ class AuthScreen extends StatefulWidget {
 class _AuthScreenState extends State<AuthScreen> {
   bool _isSignUp = false;
   bool _isObscurePassword = true;
-  final _emailController = TextEditingController(
-    text: 'adityaveena1@gmail.com',
-  );
-  final _passwordController = TextEditingController(text: 'FacePay#2026');
-  final _nameController = TextEditingController(
-    text: AppConstants.defaultUserName,
-  );
+  final _emailController = TextEditingController();
+  final _passwordController = TextEditingController();
+  final _nameController = TextEditingController();
   final _formKey = GlobalKey<FormState>();
   bool _isLoading = false;
 
@@ -32,11 +29,18 @@ class _AuthScreenState extends State<AuthScreen> {
     super.dispose();
   }
 
-  void _handleAuth() async {
+  Future<void> _handleAuth() async {
     if (!_formKey.currentState!.validate()) return;
 
     setState(() => _isLoading = true);
-    await Future.delayed(const Duration(milliseconds: 600));
+
+    final email = _emailController.text.trim();
+    final customName = _isSignUp ? _nameController.text.trim() : null;
+    await AuthSessionService.signInWithEmail(
+      email: email,
+      customDisplayName: customName,
+      isDemo: false,
+    );
 
     if (!mounted) return;
     setState(() => _isLoading = false);
@@ -46,9 +50,12 @@ class _AuthScreenState extends State<AuthScreen> {
     );
   }
 
-  void _handleDemoLogin() async {
+  Future<void> _handleDemoLogin() async {
     setState(() => _isLoading = true);
-    await Future.delayed(const Duration(milliseconds: 400));
+    await AuthSessionService.signInWithEmail(
+      email: 'adityaveena1@gmail.com',
+      isDemo: true,
+    );
     if (!mounted) return;
     setState(() => _isLoading = false);
 
@@ -142,20 +149,18 @@ class _AuthScreenState extends State<AuthScreen> {
                         ),
                         const SizedBox(height: 20),
 
-                        // Name (if sign up)
+                        // Name (if sign up - optional, defaults to email name)
                         if (_isSignUp) ...[
                           TextFormField(
                             controller: _nameController,
                             decoration: InputDecoration(
-                              labelText: 'Full Name',
+                              labelText: 'Full Name (Optional)',
+                              hintText: 'Defaults to name from your email',
                               prefixIcon: const Icon(Icons.person_outline),
                               border: OutlineInputBorder(
                                 borderRadius: BorderRadius.circular(12),
                               ),
                             ),
-                            validator: (v) => v == null || v.isEmpty
-                                ? 'Please enter name'
-                                : null,
                           ),
                           const SizedBox(height: 16),
                         ],
@@ -166,6 +171,7 @@ class _AuthScreenState extends State<AuthScreen> {
                           keyboardType: TextInputType.emailAddress,
                           decoration: InputDecoration(
                             labelText: 'Email Address',
+                            hintText: 'e.g., name@gmail.com',
                             prefixIcon: const Icon(Icons.email_outlined),
                             border: OutlineInputBorder(
                               borderRadius: BorderRadius.circular(12),

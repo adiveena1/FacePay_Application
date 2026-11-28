@@ -1,8 +1,11 @@
+import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:facepay/main.dart';
+import 'package:facepay/screens/home_screen.dart';
 import 'package:facepay/core/constants/app_constants.dart';
 import 'package:facepay/core/utils/currency_formatter.dart';
+import 'package:facepay/services/auth_session_service.dart';
 import 'package:facepay/services/payment_validation_service.dart';
 import 'package:facepay/services/qr_scanner_service.dart';
 import 'package:facepay/services/payment_service.dart';
@@ -331,16 +334,50 @@ void main() {
         expect(prefs.getKeys(), isEmpty);
       },
     );
+  });
 
-    test('Account Deletion wipes all local user data and cached balances', () async {
-      SharedPreferences.setMockInitialValues({
-        AppConstants.prefKeyBalance: 5000.00,
-        AppConstants.prefKeyTransactions: '[]',
-      });
-      await TransactionStorageService.deleteAccountData();
-      final prefs = await SharedPreferences.getInstance();
-      expect(prefs.getKeys(), isEmpty);
+  group('Email Authentication & Display Name Extraction', () {
+    test('Extracts formatted display name from various email patterns', () {
+      expect(
+        AuthSessionService.extractNameFromEmail('rahul.sharma@gmail.com'),
+        'Rahul Sharma',
+      );
+      expect(
+        AuthSessionService.extractNameFromEmail('gaurav_mudgal@sharda.ac.in'),
+        'Gaurav Mudgal',
+      );
+      expect(
+        AuthSessionService.extractNameFromEmail('adityaveena1@gmail.com'),
+        'Adityaveena1',
+      );
+      expect(
+        AuthSessionService.extractNameFromEmail('mary-jane+pay@yahoo.com'),
+        'Mary Jane',
+      );
     });
+
+    test(
+      'Persists and restores email session without storing passwords',
+      () async {
+        SharedPreferences.setMockInitialValues({});
+        final user = await AuthSessionService.signInWithEmail(
+          email: 'priya.verma@example.com',
+        );
+
+        expect(user.displayName, 'Priya Verma');
+        expect(user.email, 'priya.verma@example.com');
+        expect(AuthSessionService.isSignedIn, isTrue);
+
+        final restored = await AuthSessionService.loadSession();
+        expect(restored?.displayName, 'Priya Verma');
+        expect(restored?.email, 'priya.verma@example.com');
+
+        await AuthSessionService.signOut();
+        expect(AuthSessionService.isSignedIn, isFalse);
+        final afterSignOut = await AuthSessionService.loadSession();
+        expect(afterSignOut, isNull);
+      },
+    );
   });
 
   group('Rewards & Badges Calculation Logic', () {
@@ -352,11 +389,41 @@ void main() {
     });
   });
 
-  testWidgets('App renders Home Dashboard without throwing exceptions', (
+  testWidgets(
+    'App launches on Email Login screen and shows email name on Home',
+    (WidgetTester tester) async {
+      SharedPreferences.setMockInitialValues({});
+      await AuthSessionService.signOut();
+
+      await tester.pumpWidget(const FacePayApp());
+      await tester.pump();
+
+      // Verify first screen is Email Login
+      expect(find.text('Sign In to FacePay'), findsOneWidget);
+      expect(find.text('One-Click Demo Sign-In'), findsOneWidget);
+
+      // Enter user email and password
+      await tester.enterText(
+        find.byType(TextFormField).first,
+        'rahul.sharma@gmail.com',
+      );
+      await tester.enterText(find.byType(TextFormField).last, 'Password123');
+
+      // Submit login form
+      await tester.tap(find.text('Sign In'));
+      await tester.pumpAndSettle();
+
+      // Verify Home Dashboard shows derived mail name and core controls
+      expect(find.text('Rahul Sharma'), findsOneWidget);
+      expect(find.text('Scan & Pay'), findsOneWidget);
+    },
+  );
+
+  testWidgets('HomeScreen renders directly without throwing exceptions', (
     WidgetTester tester,
   ) async {
     SharedPreferences.setMockInitialValues({});
-    await tester.pumpWidget(const FacePayApp());
+    await tester.pumpWidget(const MaterialApp(home: HomeScreen()));
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 500));
 

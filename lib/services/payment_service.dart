@@ -2,6 +2,7 @@ import 'package:uuid/uuid.dart';
 import '../models/merchant.dart';
 import '../models/payment_transaction.dart';
 import '../models/verification_result.dart';
+import 'auth_session_service.dart';
 import 'payment_validation_service.dart';
 import 'transaction_storage_service.dart';
 import 'rewards_service.dart';
@@ -44,7 +45,7 @@ class PaymentService {
     final idempotencyKey =
         customIdempotencyKey ??
         PaymentValidationService.generateIdempotencyKey(
-          userId: 'user_aditya',
+          userId: AuthSessionService.currentUser.id,
           merchantVpa: merchant.id,
           amount: amount,
           nonce: _uuid.v4().substring(0, 8),

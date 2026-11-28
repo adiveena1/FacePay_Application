@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import '../core/constants/app_constants.dart';
 import '../core/theme/app_theme.dart';
+import '../services/auth_session_service.dart';
 import '../services/transaction_storage_service.dart';
 import 'auth_screen.dart';
 import 'onboarding_screen.dart';
@@ -21,12 +21,15 @@ class ProfileScreen extends StatelessWidget {
           ),
           ElevatedButton(
             style: ElevatedButton.styleFrom(backgroundColor: AppTheme.error),
-            onPressed: () {
-              Navigator.of(ctx).pop();
-              Navigator.of(context).pushAndRemoveUntil(
-                MaterialPageRoute(builder: (context) => const AuthScreen()),
-                (route) => false,
-              );
+            onPressed: () async {
+              await AuthSessionService.signOut();
+              if (ctx.mounted) Navigator.of(ctx).pop();
+              if (context.mounted) {
+                Navigator.of(context).pushAndRemoveUntil(
+                  MaterialPageRoute(builder: (context) => const AuthScreen()),
+                  (route) => false,
+                );
+              }
             },
             child: const Text(
               'Sign Out',
@@ -78,6 +81,7 @@ class ProfileScreen extends StatelessWidget {
             style: ElevatedButton.styleFrom(backgroundColor: AppTheme.danger),
             onPressed: () async {
               await TransactionStorageService.deleteAccountData();
+              await AuthSessionService.signOut();
               if (ctx.mounted) Navigator.of(ctx).pop();
               if (context.mounted) {
                 ScaffoldMessenger.of(context).showSnackBar(
@@ -104,6 +108,11 @@ class ProfileScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final user = AuthSessionService.currentUser;
+    final initial = user.displayName.isNotEmpty
+        ? user.displayName[0].toUpperCase()
+        : 'U';
+
     return Scaffold(
       backgroundColor: AppTheme.background,
       appBar: AppBar(
@@ -134,10 +143,13 @@ class ProfileScreen extends StatelessWidget {
                 CircleAvatar(
                   radius: 32,
                   backgroundColor: AppTheme.primary.withValues(alpha: 0.15),
-                  child: const Icon(
-                    Icons.person,
-                    size: 36,
-                    color: AppTheme.primary,
+                  child: Text(
+                    initial,
+                    style: const TextStyle(
+                      fontSize: 26,
+                      fontWeight: FontWeight.bold,
+                      color: AppTheme.primary,
+                    ),
                   ),
                 ),
                 const SizedBox(width: 16),
@@ -146,7 +158,7 @@ class ProfileScreen extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        AppConstants.defaultUserName,
+                        user.displayName,
                         style: const TextStyle(
                           fontSize: 18,
                           fontWeight: FontWeight.bold,
@@ -154,9 +166,9 @@ class ProfileScreen extends StatelessWidget {
                         ),
                       ),
                       const SizedBox(height: 4),
-                      const Text(
-                        'adityaveena1@gmail.com',
-                        style: TextStyle(
+                      Text(
+                        user.email,
+                        style: const TextStyle(
                           fontSize: 13,
                           color: AppTheme.textSecondary,
                         ),

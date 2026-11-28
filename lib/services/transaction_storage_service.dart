@@ -4,6 +4,7 @@ import '../core/constants/app_constants.dart';
 import '../models/payment_transaction.dart';
 import '../models/merchant.dart';
 import '../models/verification_result.dart';
+import 'auth_session_service.dart';
 import 'firebase_service.dart';
 
 class TransactionStorageService {
@@ -26,7 +27,10 @@ class TransactionStorageService {
     final prefs = await _getPrefs();
     await prefs.setDouble(AppConstants.prefKeyBalance, newBalance);
     // Sync balance to Cloud Firestore
-    await FirebaseService.syncBalance('user_aditya', newBalance);
+    await FirebaseService.syncBalance(
+      AuthSessionService.currentUser.id,
+      newBalance,
+    );
   }
 
   /// Deduct balance upon successful payment

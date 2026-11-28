@@ -4,6 +4,7 @@ import '../core/theme/app_theme.dart';
 import '../models/merchant.dart';
 import '../models/payment_transaction.dart';
 import '../models/user_rewards.dart';
+import '../services/auth_session_service.dart';
 import '../services/payment_validation_service.dart';
 import '../services/transaction_storage_service.dart';
 import '../services/rewards_service.dart';
@@ -257,10 +258,13 @@ class _HomeScreenState extends State<HomeScreen> {
           IconButton(
             tooltip: 'User Profile',
             icon: const Icon(Icons.account_circle_outlined),
-            onPressed: () {
-              Navigator.of(context).push(
+            onPressed: () async {
+              await Navigator.of(context).push(
                 MaterialPageRoute(builder: (context) => const ProfileScreen()),
               );
+              if (mounted) {
+                setState(() {});
+              }
             },
           ),
           IconButton(
@@ -293,26 +297,31 @@ class _HomeScreenState extends State<HomeScreen> {
                     child: Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
-                        Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            const Text(
-                              'Welcome back,',
-                              style: TextStyle(
-                                fontSize: 14,
-                                color: AppTheme.textSecondary,
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              const Text(
+                                'Welcome back,',
+                                style: TextStyle(
+                                  fontSize: 14,
+                                  color: AppTheme.textSecondary,
+                                ),
                               ),
-                            ),
-                            Text(
-                              AppConstants.defaultUserName,
-                              style: const TextStyle(
-                                fontSize: 22,
-                                fontWeight: FontWeight.bold,
-                                color: AppTheme.textPrimary,
+                              Text(
+                                AuthSessionService.currentUser.displayName,
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: const TextStyle(
+                                  fontSize: 22,
+                                  fontWeight: FontWeight.bold,
+                                  color: AppTheme.textPrimary,
+                                ),
                               ),
-                            ),
-                          ],
+                            ],
+                          ),
                         ),
+                        const SizedBox(width: 12),
                         // Security Badge Pill
                         Container(
                           padding: const EdgeInsets.symmetric(

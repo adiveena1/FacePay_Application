@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import '../core/theme/app_theme.dart';
+import '../services/auth_session_service.dart';
 import '../widgets/app_button.dart';
+import 'auth_screen.dart';
 import 'home_screen.dart';
 
 class OnboardingScreen extends StatefulWidget {
@@ -55,7 +57,11 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
       Navigator.of(context).pop();
     } else {
       Navigator.of(context).pushReplacement(
-        MaterialPageRoute(builder: (context) => const HomeScreen()),
+        MaterialPageRoute(
+          builder: (context) => AuthSessionService.isSignedIn
+              ? const HomeScreen()
+              : const AuthScreen(),
+        ),
       );
     }
   }
